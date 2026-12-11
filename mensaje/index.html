@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSL dinámica San Miguel</title>
+<meta name="claude:search" content="Demonstração de um vídeo de vendas interativo em espanhol: a pessoa digita o nome, assiste a um apresentador no altar, escolhe uma área em que precisa de oração e segue para a oferta com botão de checkout verde. Player vertical 9:16 em tons escuros e dourados, com cartões animados de preço, ritual, nome no altar e garantia, como uma VSL dinâmica ou vídeo interativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: devocional, íntimo, solene
+   IDEA: uma capela à luz de velas; o vídeo é a janela do altar
+   PICTURE: o player vertical 9:16, centro absoluto da tela
+   COLOUR and TYPE: marrom-noite, dourado de vela, verde só na compra; Cormorant + Montserrat
+   LAYOUT: coluna única, player no topo, botão de compra logo abaixo */
+:root{color-scheme:dark;--bg:#140e09;--ink:#f3e9d8;--gold:#d9b25f;--soft:#b9a888}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;font-weight:300;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:460px;margin:0 auto;padding:18px 14px 40px}
+.top{text-align:center;margin:4px 0 14px}
+.top h1{font:600 clamp(24px,6vw,32px)/1.1 "Cormorant Garamond",serif;margin:0;text-wrap:balance}
+.top p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.player{position:relative;aspect-ratio:9/16;width:100%;max-height:80vh;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #d9b25f33,0 20px 60px #000c}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;gap:14px}
+.layer.on{display:flex}
+#preg h2,#ramo h2{font:600 clamp(26px,7vw,34px)/1.1 "Cormorant Garamond",serif;margin:0;text-wrap:balance}
+/* capa */
+#capa{background:linear-gradient(180deg,#0003 0%,#000a 45%,#000e 100%),url(capa.jpg) center/cover;justify-content:flex-end;padding-bottom:12%}
+#capa .selo{font:600 12px Montserrat,sans-serif;color:#140e09;background:var(--gold);padding:6px 14px;border-radius:999px}
+#capa h2{font:700 clamp(30px,8.5vw,40px)/1.02 "Cormorant Garamond",serif;margin:0;text-wrap:balance;text-shadow:0 2px 12px #000}
+.campo{width:100%;max-width:300px;display:grid;gap:8px;justify-items:center}
+.campo label{font:600 15px Montserrat,sans-serif;color:#fff;display:flex;align-items:center;gap:8px}
+.campo label svg{width:20px;height:20px;fill:var(--gold);animation:baixa 1.2s ease-in-out infinite}
+@keyframes baixa{50%{transform:translateY(5px)}}
+#nome{font:600 20px Montserrat,sans-serif;width:100%;padding:16px 18px;border-radius:16px;border:2px solid var(--gold);background:#fffaf0;color:#1a120b;text-align:center;animation:brilho 2s infinite}
+#nome::placeholder{color:#9a8a70;font-weight:400}
+#nome:focus{outline:none;animation:none;box-shadow:0 0 0 5px #d9b25f66}
+@keyframes brilho{0%{box-shadow:0 0 0 0 #d9b25f99}70%{box-shadow:0 0 0 14px #d9b25f00}100%{box-shadow:0 0 0 0 #d9b25f00}}
+#nome.erro{animation:treme .4s;border-color:#ff6b5b}
+@keyframes treme{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bplay{display:flex;align-items:center;gap:14px;font:700 17px Montserrat,sans-serif;color:#140e09;background:var(--gold);border:0;border-radius:999px;padding:10px 26px 10px 10px;cursor:pointer;box-shadow:0 10px 30px #000b;animation:pulse 1.8s infinite}
+.bplay span{width:52px;height:52px;border-radius:50%;background:#140e09;display:grid;place-items:center}
+.bplay svg{width:22px;margin-left:4px;fill:var(--gold)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #d9b25f99}70%{box-shadow:0 0 0 20px #d9b25f00}100%{box-shadow:0 0 0 0 #d9b25f00}}
+#capa small{color:#d9ccb3;font-size:13px}
+/* sobreposições durante a fala: no peito do padre, acima da legenda */
+#nomeTag{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:#000a;border:1px solid #d9b25f77;padding:8px 16px;border-radius:999px;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .6s;pointer-events:none}
+#nomeTag.on{opacity:1}
+#depo{position:absolute;left:12px;right:12px;top:18px;background:#000c;border-radius:12px;padding:8px 12px;font-size:12px;text-align:center;color:#e9dcc4;opacity:0;transition:opacity .5s;pointer-events:none}
+#depo.on{opacity:1}
+.ov{position:absolute;left:50%;top:3%;width:min(80%,330px);transform:translate(-50%,0) scale(.85);opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none;text-align:center}
+.ov.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.card{background:linear-gradient(#21160d,#140e09);border:1px solid var(--gold);border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px #000d}
+.card b{display:block;font:700 13px Montserrat,sans-serif;color:var(--gold)}
+.altar{display:grid;grid-template-columns:34px 1fr 34px;align-items:end;gap:8px;margin-top:8px}
+.vela{height:78px}
+.papel{color:#2a1a0c;border-radius:4px;padding:12px 10px 10px;transform:rotate(-2deg);box-shadow:0 6px 18px #0009;background:repeating-linear-gradient(#f6ecd6 0 22px,#e3d3b2 22px 23px)}
+.papel small{display:block;font:600 10px Montserrat,sans-serif;color:#8a6a3a}
+.papel strong{display:block;font:600 26px/1.1 Caveat,cursive;word-break:break-word}
+.chama{animation:chama 1.3s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes chama{to{transform:scale(.88,1.08)}}
+.preco{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.preco svg{width:44px;height:44px;margin:0 auto;display:block}
+.preco p{margin:4px 0 0;font-size:12px;line-height:1.3;color:#e9dcc4}
+.preco .vs{font:600 13px Montserrat,sans-serif;color:var(--soft)}
+.preco .val{font:700 30px/1 "Cormorant Garamond",serif;color:#fff}
+.selo7,.selo30{width:104px;height:104px;margin:0 auto;flex:none;display:block;filter:drop-shadow(0 10px 24px #000c)}
+.selo30txt{margin:0;flex:1;text-align:left;font-size:12px;line-height:1.4;background:#140e09e6;border:1px solid #1fbf5a;border-radius:12px;padding:8px 12px}
+/* pergunta, ramo, compra */
+#preg{background:#000a}
+.opc{display:grid;gap:10px;width:100%;max-width:290px}
+.opc button{font:600 15px Montserrat,sans-serif;padding:15px;border-radius:14px;border:1px solid var(--gold);background:#140e09d9;color:var(--ink);cursor:pointer;min-height:48px}
+.opc button:hover,.opc button:focus-visible{background:var(--gold);color:#140e09}
+#ramo{background:#000b}
+#ramo p{margin:0;font-size:16px;line-height:1.6;color:#efe3cc}
+.barra{width:70%;height:3px;background:#ffffff22;border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--gold)}
+#ctaIn{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);display:none}
+.cta{display:inline-block;font:600 16px Montserrat,sans-serif;text-decoration:none;color:#fff;background:linear-gradient(#2fd36b,#139a46);padding:16px 26px;border-radius:999px;box-shadow:0 8px 24px #000a;white-space:nowrap;animation:pulseG 1.8s infinite;text-shadow:0 1px 2px #0005}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 #2fd36b99}70%{box-shadow:0 0 0 22px #2fd36b00}100%{box-shadow:0 0 0 0 #2fd36b00}}
+#fim{background:#000b}
+.ghost{font:400 14px Montserrat,sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:10px}
+.below{text-align:center;margin-top:18px;display:none}
+.below.on{display:block}
+.below small{display:block;margin-top:10px;color:var(--soft);font-size:13px}
+.nota{margin-top:26px;font-size:13px;color:#8f8068;text-align:center}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <h1>Un mensaje de San Miguel Arcángel</h1>
+    <p>Mira el video hasta el final</p>
+  </div>
+
+  <div class="player" id="player">
+    <video id="v" playsinline preload="auto" poster="capa.jpg"></video>
+    <video id="bg" src="fundo.mp4" playsinline muted loop preload="auto" style="display:none"></video>
+
+    <div id="nomeTag"></div>
+    <div id="depo">Testimonios de compradores. Los resultados varían de persona a persona.</div>
+
+    <div class="ov" id="ov7">
+      <svg class="selo7" viewBox="0 0 200 200" aria-label="Ritual de 7 días">
+        <defs><path id="arco" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/></defs>
+        <circle cx="100" cy="100" r="96" fill="#d9b25f"/>
+        <circle cx="100" cy="100" r="86" fill="#140e09"/>
+        <circle cx="100" cy="100" r="56" fill="none" stroke="#d9b25f" stroke-width="1.5"/>
+        <text font-family="Montserrat" font-weight="700" font-size="14" fill="#d9b25f" letter-spacing="2"><textPath href="#arco">RITUAL SAGRADO · SAN MIGUEL ·</textPath></text>
+        <text x="100" y="112" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="64" fill="#fff">7</text>
+        <text x="100" y="138" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="15" fill="#d9b25f">DÍAS</text>
+      </svg>
+    </div>
+
+    <div class="ov" id="ovPreco">
+      <div class="card">
+        <b>Menos que un café</b>
+        <div class="preco">
+          <div>
+            <svg viewBox="0 0 48 48"><path d="M17 8c-2 3 2 4 0 7M24 6c-2 3 2 5 0 8M31 8c-2 3 2 4 0 7" stroke="#b9a888" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 20h28v10a12 12 0 0 1-12 12h-4A12 12 0 0 1 8 30z" fill="#8a5f3a"/><path d="M36 23h3a5 5 0 0 1 0 10h-4" stroke="#8a5f3a" stroke-width="3" fill="none"/><rect x="5" y="42" width="34" height="3" rx="1.5" fill="#5a3d24"/></svg>
+            <p>Un café o<br>una comida rápida</p>
+          </div>
+          <div class="vs">vs</div>
+          <div>
+            <div class="val">US$15</div>
+            <p>Oración sagrada<br>+ ritual de 7 días</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ov" id="ovAltar">
+      <div class="card">
+        <b>Tu nombre en nuestro altar</b>
+        <div class="altar">
+          <svg class="vela" viewBox="0 0 34 96"><ellipse class="chama" cx="17" cy="16" rx="6" ry="13" fill="#ffcc55"/><ellipse class="chama" cx="17" cy="19" rx="3" ry="7" fill="#fff4c8"/><rect x="16" y="28" width="2" height="6" fill="#333"/><rect x="7" y="34" width="20" height="58" rx="3" fill="#f2e6cf"/><rect x="3" y="90" width="28" height="6" rx="2" fill="#d9b25f"/></svg>
+          <div class="papel"><small>Intención de oración</small><strong id="nomeAltar">Tu nombre</strong></div>
+          <svg class="vela" viewBox="0 0 34 96"><ellipse class="chama" cx="17" cy="16" rx="6" ry="13" fill="#ffcc55" style="animation-delay:-.6s"/><ellipse class="chama" cx="17" cy="19" rx="3" ry="7" fill="#fff4c8" style="animation-delay:-.6s"/><rect x="16" y="28" width="2" height="6" fill="#333"/><rect x="7" y="34" width="20" height="58" rx="3" fill="#f2e6cf"/><rect x="3" y="90" width="28" height="6" rx="2" fill="#d9b25f"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="ov" id="ovGar" style="display:flex;align-items:center;gap:8px">
+      <svg class="selo30" viewBox="0 0 200 200" aria-label="Garantía de 30 días">
+        <defs><path id="arco2" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/></defs>
+        <circle cx="100" cy="100" r="96" fill="#1fbf5a"/>
+        <circle cx="100" cy="100" r="86" fill="#0e3b20"/>
+        <text font-family="Montserrat" font-weight="700" font-size="13" fill="#9ff0bd" letter-spacing="2"><textPath href="#arco2">GARANTÍA TOTAL · SIN PREGUNTAS ·</textPath></text>
+        <text x="100" y="110" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="60" fill="#fff">30</text>
+        <text x="100" y="136" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="15" fill="#9ff0bd">DÍAS</text>
+      </svg>
+      <div class="selo30txt">Si no quedas satisfecho, te devolvemos tus 15 dólares.</div>
+    </div>
+
+    <div id="ctaIn"><a class="cta" target="_blank" rel="noopener" data-cta>Garantizar mi lugar · US$15</a></div>
+
+    <form class="layer on" id="capa" novalidate>
+      <div class="selo">Mensaje personal</div>
+      <h2>San Miguel tiene un mensaje para ti</h2>
+      <div class="campo">
+        <label for="nome"><svg viewBox="0 0 24 24"><path d="M12 20l-8-8h5V4h6v8h5z"/></svg>Escribe tu nombre aquí</label>
+        <input id="nome" maxlength="24" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="go">
+      </div>
+      <button class="bplay" type="submit"><span><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>Ver mi mensaje</button>
+      <small>Activa el sonido · 3 minutos</small>
+    </form>
+
+    <div class="layer" id="preg">
+      <h2 id="pregT"></h2>
+      <div class="opc">
+        <button data-r="fin">Trabajo y finanzas</button>
+        <button data-r="fam">Familia</button>
+        <button data-r="paz">Paz interior</button>
+      </div>
+    </div>
+
+    <div class="layer" id="ramo">
+      <h2 id="ramoT"></h2>
+      <p id="ramoP"></p>
+      <div class="barra"><i id="ramoB"></i></div>
+    </div>
+
+    <div class="layer" id="fim">
+      <h2 style="font:600 30px/1.1 'Cormorant Garamond',serif;margin:0">Tu lugar en el altar te espera</h2>
+      <a class="cta" target="_blank" rel="noopener" data-cta>Garantizar mi lugar · US$15</a>
+      <button class="ghost" id="rever">Ver el video de nuevo</button>
+    </div>
+  </div>
+
+  <div class="below" id="below">
+    <a class="cta" target="_blank" rel="noopener" data-cta>Garantizar mi lugar · US$15</a>
+    <small>Pago único · Garantía de 30 días</small>
+  </div>
+
+  <p class="nota">Este contenido es de carácter espiritual y devocional. No sustituye orientación médica, legal ni financiera, y no garantiza resultados.</p>
+</div>
+
+<script>
+{
+const CHECKOUT=''; // link do checkout (vazio = botão sem link)
+// momentos da parte 2, em segundos
+const OV=[['ov7',25.9,31.5],['ovPreco',34.8,43.4],['ovAltar',57.3,70.8],['ovGar',98.7,112.4]];
+const T_DEP=[71.3,96.6], T_CTA=112.5;
+const $=id=>document.getElementById(id);
+const v=$('v'),bg=$('bg');
+let nome='',etapa='capa',ac=null,musica=null,avisou=false;
+
+if(CHECKOUT){const q=new URLSearchParams(location.search),u=new URL(CHECKOUT);
+q.forEach((val,k)=>{if(/^(utm_|src|sck|fbclid)/.test(k))u.searchParams.set(k,val)});
+document.querySelectorAll('[data-cta]').forEach(a=>a.href=u.toString());}
+
+const ramos={
+  fin:['Trabajo y finanzas','{n}, pon en manos de San Miguel tus deudas, tu trabajo y tus preocupaciones con el dinero. Durante 7 días vas a rezar con fe y entregarle esa carga.'],
+  fam:['Familia','{n}, pon en manos de San Miguel a tu familia: tu hogar, las peleas, las distancias y las personas que amas. Durante 7 días vas a rezar por cada una de ellas.'],
+  paz:['Paz interior','{n}, pon en manos de San Miguel el miedo, la angustia y el cansancio del alma. Durante 7 días vas a rezar para recibir su protección y su paz.']
+};
+
+function mostra(id){document.querySelectorAll('.layer').forEach(l=>l.classList.toggle('on',l.id===id))}
+
+function iniciaMusica(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
+    const notas=[[220,277.2,329.6],[196,246.9,293.7],[174.6,220,261.6],[196,246.9,329.6]];
+    const osc=[0,1,2].map(()=>{const o=ac.createOscillator();o.type='sine';const og=ac.createGain();og.gain.value=.25;o.connect(og).connect(g);o.start();return o});
+    let i=0;const passo=()=>{notas[i%4].forEach((f,k)=>osc[k].frequency.setTargetAtTime(f,ac.currentTime,.8));i++};
+    passo();const tm=setInterval(passo,4000);
+    g.gain.setTargetAtTime(.12,ac.currentTime,1);
+    musica={g,osc,tm};
+  }catch(e){}
+}
+function paraMusica(){
+  if(!musica)return;const m=musica;musica=null;
+  try{m.g.gain.setTargetAtTime(0,ac.currentTime,.4);clearInterval(m.tm);setTimeout(()=>m.osc.forEach(o=>o.stop()),1500)}catch(e){}
+}
+
+function toca(src){v.src=src;v.style.display='block';bg.style.display='none';bg.pause();v.play().catch(()=>{})}
+
+$('capa').addEventListener('submit',e=>{
+  e.preventDefault();
+  const campo=$('nome');
+  nome=campo.value.trim().replace(/[<>]/g,'').replace(/^./,c=>c.toUpperCase());
+  // sem nome: o primeiro toque chama atenção para o campo; o segundo segue mesmo assim
+  if(!nome&&!avisou){avisou=true;campo.classList.remove('erro');void campo.offsetWidth;campo.classList.add('erro');campo.focus();return}
+  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(err){}
+  $('nomeAltar').textContent=nome||'Tu nombre';
+  mostra('');etapa='p1';toca('parte1.mp4');
+  if(nome){const t=$('nomeTag');t.textContent=nome+', este mensaje es para ti';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4500)}
+});
+
+v.addEventListener('ended',()=>{
+  if(etapa==='p1'){
+    etapa='preg';v.style.display='none';bg.style.display='block';bg.play().catch(()=>{});
+    $('pregT').textContent=(nome?nome+', ¿en':'¿En')+' qué área necesitas hoy la intercesión de San Miguel?';
+    mostra('preg');iniciaMusica();
+    v.src='parte2.mp4';v.preload='auto';v.load();
+  }else if(etapa==='p2'){
+    etapa='fim';OV.forEach(([id])=>$(id).classList.remove('on'));mostra('fim');
+  }
+});
+
+document.querySelectorAll('#preg [data-r]').forEach(b=>b.addEventListener('click',()=>{
+  const [tit,txt]=ramos[b.dataset.r];
+  $('ramoT').textContent=tit;
+  $('ramoP').textContent=nome?txt.replace('{n}',nome):txt.replace('{n}, p','P');
+  mostra('ramo');etapa='ramo';
+  const barra=$('ramoB');barra.style.transition='none';barra.style.width='0';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{barra.style.transition='width 4s linear';barra.style.width='100%'}));
+  setTimeout(()=>{paraMusica();mostra('');etapa='p2';v.style.display='block';bg.style.display='none';bg.pause();v.play().catch(()=>{})},4000);
+}));
+
+v.addEventListener('timeupdate',()=>{
+  if(etapa!=='p2')return;const t=v.currentTime;
+  OV.forEach(([id,a,b])=>$(id).classList.toggle('on',t>=a&&t<b));
+  $('depo').classList.toggle('on',t>=T_DEP[0]&&t<T_DEP[1]);
+  const cta=t>=T_CTA;
+  $('ctaIn').style.display=cta?'block':'none';
+  $('below').classList.toggle('on',cta);
+});
+
+$('rever').addEventListener('click',()=>{
+  $('below').classList.remove('on');$('ctaIn').style.display='none';
+  OV.forEach(([id])=>$(id).classList.remove('on'));
+  etapa='p1';mostra('');toca('parte1.mp4');
+});
+}
+</script>
+</body>
+</html>
