@@ -10,7 +10,7 @@
 /* VOICE: devocional, íntimo · IDEA: capela à luz de velas; o vídeo é a janela do altar
    PICTURE: player vertical 9:16 · COLOUR/TYPE: marrom-noite e dourado, verde só na compra; Cormorant + Montserrat
    LAYOUT: coluna única, player no topo, compra logo abaixo */
-:root{color-scheme:dark;--bg:#140e09;--ink:#f3e9d8;--gold:#d9b25f;--soft:#b9a888}
+:root{color-scheme:dark;--bg:#140e09;--ink:#f3e9d8;--gold:#d9b25f;--soft:#b9a888;--or:#ff7a1a;--or2:#ffa13d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;font-weight:300;min-height:100vh}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -37,19 +37,25 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
 @keyframes brilho{0%{box-shadow:0 0 0 0 #d9b25f99}70%{box-shadow:0 0 0 14px #d9b25f00}100%{box-shadow:0 0 0 0 #d9b25f00}}
 #nome.erro{animation:treme .4s;border-color:#ff6b5b}
 @keyframes treme{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.bplay{display:flex;align-items:center;gap:14px;font:700 17px Montserrat,sans-serif;color:#140e09;background:var(--gold);border:0;border-radius:999px;padding:10px 26px 10px 10px;cursor:pointer;animation:pulse 1.8s infinite}
+.bplay{display:flex;align-items:center;gap:14px;font:700 18px Montserrat,sans-serif;color:#fff;background:linear-gradient(var(--or2),var(--or));border:0;border-radius:999px;padding:10px 26px 10px 10px;cursor:pointer;animation:pulse 1.8s infinite}
 .bplay span{width:52px;height:52px;border-radius:50%;background:#140e09;display:grid;place-items:center}
-.bplay svg{width:22px;margin-left:4px;fill:var(--gold)}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #d9b25f99}70%{box-shadow:0 0 0 20px #d9b25f00}100%{box-shadow:0 0 0 0 #d9b25f00}}
+.bplay svg{width:22px;margin-left:4px;fill:var(--or)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff7a1aaa}70%{box-shadow:0 0 0 22px #ff7a1a00}100%{box-shadow:0 0 0 0 #ff7a1a00}}
 #capa small{color:#d9ccb3;font-size:13px}
 /* botões de interação sobre o vídeo */
-.acao{position:absolute;left:50%;bottom:7%;transform:translateX(-50%) scale(.9);opacity:0;pointer-events:none;transition:.35s;display:grid;gap:10px;width:min(86%,320px)}
-.acao.on{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
-.btn{font:700 16px Montserrat,sans-serif;padding:16px;border-radius:16px;border:2px solid var(--gold);background:#140e09e8;color:#fff;cursor:pointer;min-height:52px}
-.btn.g{background:var(--gold);color:#140e09;animation:pulse 1.6s infinite}
+.acao{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;transition:.35s;display:grid;gap:12px;justify-items:center;width:min(88%,330px);z-index:5}
+.acao.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.acao .dica{font:600 15px Montserrat,sans-serif;color:#fff;text-shadow:0 2px 8px #000;text-align:center}
+#veu{position:absolute;inset:0;background:#000a;opacity:0;transition:.35s;pointer-events:none;z-index:4}#veu.on{opacity:1}
+.amen{width:170px;height:170px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 40% 35%,var(--or2),var(--or) 70%);color:#fff;font:800 30px Montserrat,sans-serif;cursor:pointer;display:grid;place-items:center;line-height:1.1;animation:pulse 1.4s infinite;text-shadow:0 2px 6px #0006}
+.amen span{display:block;font-size:44px}
+.conta{width:100%;height:5px;background:#ffffff30;border-radius:3px;overflow:hidden}.conta b{display:block;height:100%;width:100%;background:var(--or2);transform-origin:left}
+.btn{width:100%;font:700 17px Montserrat,sans-serif;padding:17px;border-radius:16px;border:2px solid var(--or2);background:linear-gradient(var(--or2),var(--or));color:#fff;cursor:pointer;min-height:56px;text-shadow:0 1px 3px #0005;box-shadow:0 8px 24px #0008}
+.btn.g{animation:pulse 1.6s infinite}
+.btn.s{background:#140e09e8;border-color:#ffffff66;font-weight:600}
 .btn:focus-visible{outline:3px solid #fff}
 .opc .btn{text-align:left;display:flex;gap:10px;align-items:center}
-.opc .btn i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#140e09;display:grid;place-items:center;font-size:13px;flex:none}
+.opc .btn i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--or);display:grid;place-items:center;font-size:13px;flex:none}
 #preg,#resp{background:#000b}
 .barra{width:70%;height:3px;background:#ffffff22;border-radius:3px;overflow:hidden}
 .barra b{display:block;height:100%;width:0;background:var(--gold)}
@@ -124,15 +130,16 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
       <div>Si no sientes paz en tu corazón, te devolvemos tus 15 dólares.</div></div></div>
 
     <!-- interações que aparecem no fim de cada fala -->
-    <div class="acao" id="aAmen"><button class="btn g" data-go="s2">🙏 Amén</button></div>
-    <div class="acao" id="aSi"><button class="btn g" data-go="s5">Sí, me pasa</button><button class="btn" data-go="s5">Continuar</button></div>
+    <div id="veu"></div>
+    <div class="acao" id="aAmen"><div class="dica">Toca para recibir tu bendición</div><button class="amen" data-go="s2"><span>🙏</span>Amén</button><div class="conta"><b></b></div></div>
+    <div class="acao" id="aSi"><div class="dica">¿Te pasa a ti también?</div><button class="btn g" data-go="s5">Sí, me pasa</button><button class="btn s" data-go="s5">Continuar</button><div class="conta"><b></b></div></div>
     <div id="ctaIn"><a class="cta" data-cta>Quiero empezar mi Jornada · US$15</a></div>
 
     <form class="layer on" id="capa" novalidate>
       <div class="selo">Mensaje personal</div>
       <h2>Una oración para ti, antes de empezar tu día</h2>
       <div class="campo">
-        <label for="nome"><svg viewBox="0 0 24 24"><path d="M12 20l-8-8h5V4h6v8h5z"/></svg>Escribe tu nombre aquí</label>
+        <label for="nome"><svg viewBox="0 0 24 24"><path d="M12 20l-8-8h5V4h6v8h5z"/></svg>Escribe tu nombre (opcional)</label>
         <input id="nome" maxlength="24" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="go">
       </div>
       <button class="bplay" type="submit"><span><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>Recibir mi oración</button>
@@ -145,6 +152,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
         <button class="btn" data-r="a"><i>1</i>Deudas y dinero</button>
         <button class="btn" data-r="b"><i>2</i>Mi familia</button>
         <button class="btn" data-r="c"><i>3</i>Cansancio del alma</button>
+        <div class="conta"><b></b></div>
       </div>
     </div>
 
@@ -152,7 +160,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
       <h2 id="pre2T"></h2>
       <div style="display:grid;gap:10px;width:100%;max-width:300px">
         <button class="btn g" data-p="si">Quiero caminar con mi ángel</button>
-        <button class="btn" data-p="no">Seguir cargando todo sola</button>
+        <button class="btn s" data-p="no">Seguir cargando todo sola</button>
+        <div class="conta"><b></b></div>
       </div>
     </div>
 
@@ -179,7 +188,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
 
 <script>
 {
-const CHECKOUT=''; // link do checkout (vazio = botão sem link)
+const CHECKOUT='https://pay.hotmart.com/V108971680A';
 const $=id=>document.getElementById(id), v=$('v'), bg=$('bg');
 // momentos (segundos) dentro de cada vídeo
 const OV={s5:[['ovE1',95.5,106],['ovE2',106,115],['ovE3',115,122],['ovAltar',122,131]],
@@ -191,6 +200,11 @@ if(CHECKOUT){const q=new URLSearchParams(location.search),u=new URL(CHECKOUT);q.
 
 function mostra(id){document.querySelectorAll('.layer').forEach(l=>l.classList.toggle('on',l.id===id))}
 function acao(id){document.querySelectorAll('.acao').forEach(a=>a.classList.toggle('on',a.id===id))}
+let tEsp=null;
+function espera(el,fn){ // 6 s para tocar; senão segue sozinho
+  clearTimeout(tEsp); const b=el.querySelector('.conta b'); if(b){b.style.transition='none';b.style.transform='scaleX(1)';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='transform 6s linear';b.style.transform='scaleX(0)'}))}
+  tEsp=setTimeout(fn,6000);
+}
 function limpa(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));$('depo').classList.remove('on')}
 
 function musica(on){
@@ -206,6 +220,7 @@ function musica(on){
 }
 
 function toca(s){
+  clearTimeout(tEsp); $('veu').classList.remove('on');
   seg=s; acao(''); limpa(); mostra(''); musica(false);
   bg.pause(); bg.style.display='none'; v.style.display='block';
   v.src=s+'.mp4'; v.play().catch(()=>{});
@@ -218,8 +233,7 @@ function pausaInterativa(layer){
 $('capa').addEventListener('submit',e=>{
   e.preventDefault();
   const c=$('nome'); nome=c.value.trim().replace(/[<>]/g,'').replace(/^./,x=>x.toUpperCase());
-  if(!nome&&!avisou){avisou=true;c.classList.remove('erro');void c.offsetWidth;c.classList.add('erro');c.focus();return}
-  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(err){}
+    try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(err){}
   document.querySelectorAll('.nomeAltar').forEach(x=>x.textContent=nome||'Tu nombre');
   document.querySelectorAll('.nomeFim').forEach(x=>x.textContent=nome||'');
   toca('s1');
@@ -231,6 +245,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 document.querySelectorAll('#preg [data-r]').forEach(b=>b.addEventListener('click',()=>{ramo=b.dataset.r;toca('s3'+ramo)}));
 
 document.querySelectorAll('#pre2 [data-p]').forEach(b=>b.addEventListener('click',()=>{
+  clearTimeout(tEsp);
   if(b.dataset.p==='si'){toca('s7');return}
   $('respT').textContent=(nome?nome+', ':'')+'no tienes que cargarlo todo sola.';
   $('respP').textContent='Escucha lo que tu ángel tiene preparado para ti. Solo un minuto más.';
@@ -241,19 +256,19 @@ document.querySelectorAll('#pre2 [data-p]').forEach(b=>b.addEventListener('click
 
 v.addEventListener('timeupdate',()=>{
   const t=v.currentTime;
-  if(seg==='s1') $('aAmen').classList.toggle('on',t>=AMEN_T);
+  if(seg==='s1'&&t>=AMEN_T) $('aAmen').classList.add('on');
   (OV[seg]||[]).forEach(([id,a,b])=>$(id).classList.toggle('on',t>=a&&t<b));
   if(seg==='s5') $('depo').classList.toggle('on',t>=DEPO[0]&&t<DEPO[1]);
   if(seg==='s7'){const on=t>=CTA_T;$('ctaIn').style.display=on?'block':'none';$('below').classList.toggle('on',on)}
 });
 
 v.addEventListener('ended',()=>{
-  if(seg==='s1'){ $('aAmen').classList.add('on'); }
-  else if(seg==='s2'){ $('pregT').textContent=(nome?nome+', ¿qué':'¿Qué')+' es lo que más te pesa hoy?'; pausaInterativa('preg'); }
+  if(seg==='s1'){ acao('aAmen'); $('veu').classList.add('on'); espera($('aAmen'),()=>toca('s2')); }
+  else if(seg==='s2'){ $('pregT').textContent=(nome?nome+', ¿qué':'¿Qué')+' es lo que más te pesa hoy?'; pausaInterativa('preg'); espera($('preg'),()=>{ramo='a';toca('s3a')}); }
   else if(seg.startsWith('s3')){ toca('s4'); }
-  else if(seg==='s4'){ acao('aSi'); }
+  else if(seg==='s4'){ acao('aSi'); $('veu').classList.add('on'); espera($('aSi'),()=>toca('s5')); }
   else if(seg==='s5'){ toca('s6'); }
-  else if(seg==='s6'){ $('pre2T').textContent=(nome?nome+', ¿qué':'¿Qué')+' eliges hoy?'; pausaInterativa('pre2'); }
+  else if(seg==='s6'){ $('pre2T').textContent=(nome?nome+', ¿qué':'¿Qué')+' eliges hoy?'; pausaInterativa('pre2'); espera($('pre2'),()=>toca('s7')); }
   else if(seg==='s7'){ limpa(); $('ctaIn').style.display='none'; mostra('fim'); }
 });
 
