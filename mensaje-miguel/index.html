@@ -120,5 +120,37 @@
     <div class="aviso"><span class="ponto"></span>Sube el volumen y mira el mensaje completo.</div>
 
   </div>
+
+  <!-- Botão de compra DENTRO do vídeo, perto do final (junto com o botão de baixo) -->
+  <style>
+    .vbtn{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:86%;max-width:360px;z-index:30;
+      display:block;text-align:center;text-decoration:none;background:#6cc04a;color:#fff;font:700 17px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      padding:15px 16px;border-radius:999px;border:3px solid #3b6fd8;box-shadow:0 6px 22px rgba(0,0,0,.5);animation:vbtnPulsa 2.2s ease-in-out infinite}
+    @keyframes vbtnPulsa{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+  </style>
+  <script>
+  (function(){
+    var CHECKOUT='https://pay.hotmart.com/V108971680A', feito=false;
+    function link(){
+      var a=document.querySelector('a[data-vsl-botao], .vslp-cta');
+      var h=a&&a.getAttribute('href'); if(h&&h.indexOf('hotmart.com')>-1) return h;
+      try{var u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v)});return u.toString();}catch(e){return CHECKOUT;}
+    }
+    function mostrar(){
+      if(feito) return;
+      var caixa=document.querySelector('.vslp-player')||(function(){var v=document.querySelector('[data-vsl] video');if(!v)return null;var w=v.parentNode;if(getComputedStyle(w).position==='static')w.style.position='relative';return w;})();
+      if(!caixa) return; feito=true;
+      var b=document.createElement('a'); b.className='vbtn'; b.textContent='¡Sí, quiero mi mensaje completo ahora!'; b.href=link();
+      b.addEventListener('click',function(e){e.stopPropagation(); b.href=link(); if(window.fbq){try{fbq('track','InitiateCheckout')}catch(x){}}},true);
+      caixa.appendChild(b);
+    }
+    window.addEventListener('vsl:liberar',mostrar);
+    // vídeo simples de segurança (se o player não carregar): mesmo tempo do data-tempo
+    setInterval(function(){
+      if(feito) return; var el=document.querySelector('[data-vsl]'); var v=el&&el.querySelector('video');
+      if(!document.querySelector('.vslp-player')&&v&&v.currentTime>=Number(el.getAttribute('data-tempo')||265)) mostrar();
+    },1000);
+  })();
+  </script>
 </body>
 </html>
