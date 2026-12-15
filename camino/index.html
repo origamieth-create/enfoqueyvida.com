@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un camino para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: devocional, íntimo · IDEA: capela à luz de velas; o vídeo é a janela do altar
+   PICTURE: player vertical 9:16 · COLOUR/TYPE: marrom-noite e dourado, verde só na compra; Cormorant + Montserrat
+   LAYOUT: coluna única, player no topo, compra logo abaixo */
+:root{color-scheme:dark;--bg:#140e09;--ink:#f3e9d8;--gold:#d9b25f;--soft:#b9a888}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;font-weight:300;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:460px;margin:0 auto;padding:14px 12px 40px}
+.top{text-align:center;margin:2px 0 12px}
+.top h1{font:600 clamp(22px,6vw,30px)/1.1 "Cormorant Garamond",serif;margin:0;text-wrap:balance}
+.top p{margin:4px 0 0;color:var(--soft);font-size:13px}
+.player{position:relative;aspect-ratio:9/16;width:100%;max-height:82vh;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #d9b25f33,0 20px 60px #000c}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 20px;gap:14px}
+.layer.on{display:flex}
+.layer h2{font:700 clamp(26px,7.4vw,34px)/1.08 "Cormorant Garamond",serif;margin:0;text-wrap:balance;text-shadow:0 2px 12px #000}
+.layer p{margin:0;color:#efe3cc;font-size:15px;line-height:1.55}
+/* capa */
+#capa{background:linear-gradient(180deg,#0002 0%,#000a 45%,#000e 100%),url(capa.jpg) center/cover;justify-content:flex-end;padding-bottom:11%}
+.selo{font:600 12px Montserrat,sans-serif;color:#140e09;background:var(--gold);padding:6px 14px;border-radius:999px}
+.campo{width:100%;max-width:300px;display:grid;gap:8px;justify-items:center}
+.campo label{font:600 15px Montserrat,sans-serif;color:#fff;display:flex;align-items:center;gap:8px}
+.campo label svg{width:20px;height:20px;fill:var(--gold);animation:baixa 1.2s ease-in-out infinite}
+@keyframes baixa{50%{transform:translateY(5px)}}
+#nome{font:600 20px Montserrat,sans-serif;width:100%;padding:16px 18px;border-radius:16px;border:2px solid var(--gold);background:#fffaf0;color:#1a120b;text-align:center;animation:brilho 2s infinite}
+#nome::placeholder{color:#9a8a70;font-weight:400}
+#nome:focus{outline:none;animation:none;box-shadow:0 0 0 5px #d9b25f66}
+@keyframes brilho{0%{box-shadow:0 0 0 0 #d9b25f99}70%{box-shadow:0 0 0 14px #d9b25f00}100%{box-shadow:0 0 0 0 #d9b25f00}}
+#nome.erro{animation:treme .4s;border-color:#ff6b5b}
+@keyframes treme{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bplay{display:flex;align-items:center;gap:14px;font:700 17px Montserrat,sans-serif;color:#140e09;background:var(--gold);border:0;border-radius:999px;padding:10px 26px 10px 10px;cursor:pointer;animation:pulse 1.8s infinite}
+.bplay span{width:52px;height:52px;border-radius:50%;background:#140e09;display:grid;place-items:center}
+.bplay svg{width:22px;margin-left:4px;fill:var(--gold)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #d9b25f99}70%{box-shadow:0 0 0 20px #d9b25f00}100%{box-shadow:0 0 0 0 #d9b25f00}}
+#capa small{color:#d9ccb3;font-size:13px}
+/* botões de interação sobre o vídeo */
+.acao{position:absolute;left:50%;bottom:7%;transform:translateX(-50%) scale(.9);opacity:0;pointer-events:none;transition:.35s;display:grid;gap:10px;width:min(86%,320px)}
+.acao.on{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
+.btn{font:700 16px Montserrat,sans-serif;padding:16px;border-radius:16px;border:2px solid var(--gold);background:#140e09e8;color:#fff;cursor:pointer;min-height:52px}
+.btn.g{background:var(--gold);color:#140e09;animation:pulse 1.6s infinite}
+.btn:focus-visible{outline:3px solid #fff}
+.opc .btn{text-align:left;display:flex;gap:10px;align-items:center}
+.opc .btn i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#140e09;display:grid;place-items:center;font-size:13px;flex:none}
+#preg,#resp{background:#000b}
+.barra{width:70%;height:3px;background:#ffffff22;border-radius:3px;overflow:hidden}
+.barra b{display:block;height:100%;width:0;background:var(--gold)}
+/* cartões durante a fala: no alto, acima da cabeça */
+#nomeTag,#depo{position:absolute;left:50%;transform:translateX(-50%);top:16px;background:#000b;border:1px solid #d9b25f77;padding:8px 14px;border-radius:999px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .5s;pointer-events:none}
+#depo{white-space:normal;width:88%;border-radius:12px;text-align:center;font-size:12px}
+#nomeTag.on,#depo.on{opacity:1}
+.ov{position:absolute;left:50%;top:3%;width:min(82%,330px);transform:translate(-50%,0) scale(.85);opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none;text-align:center}
+.ov.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.card{background:linear-gradient(#21160d,#140e09);border:1px solid var(--gold);border-radius:16px;padding:11px 14px;box-shadow:0 14px 40px #000d}
+.card b{display:block;font:700 13px Montserrat,sans-serif;color:var(--gold)}
+.card .t{font:700 26px/1.1 "Cormorant Garamond",serif;color:#fff;margin-top:4px}
+.card small{display:block;font-size:12px;color:#e9dcc4;margin-top:4px;line-height:1.35}
+.etapas{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.etapas span{width:28px;height:6px;border-radius:3px;background:#ffffff26}
+.etapas span.on{background:var(--gold)}
+.altar{display:grid;grid-template-columns:30px 1fr 30px;align-items:end;gap:8px;margin-top:6px}
+.vela{height:74px}
+.papel{color:#2a1a0c;border-radius:4px;padding:10px 10px 8px;transform:rotate(-2deg);box-shadow:0 6px 18px #0009;background:repeating-linear-gradient(#f6ecd6 0 22px,#e3d3b2 22px 23px)}
+.papel small{color:#8a6a3a;font-size:10px;font-weight:600;margin:0}
+.papel strong{display:block;font:600 26px/1.1 Caveat,cursive;word-break:break-word}
+.chama{animation:chama 1.3s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes chama{to{transform:scale(.88,1.08)}}
+.preco{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:6px}
+.preco .val{font:700 30px/1 "Cormorant Garamond",serif;color:#fff}
+.preco p{margin:4px 0 0;font-size:11.5px;line-height:1.3;color:#e9dcc4}
+.selo30{display:flex;align-items:center;gap:10px}
+.selo30 svg{width:96px;height:96px;flex:none;filter:drop-shadow(0 10px 24px #000c)}
+.selo30 div{font-size:12px;line-height:1.4;background:#140e09e6;border:1px solid #1fbf5a;border-radius:12px;padding:8px 10px;text-align:left}
+/* compra */
+#ctaIn{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:none}
+.cta{display:inline-block;font:700 16px Montserrat,sans-serif;text-decoration:none;color:#fff;background:linear-gradient(#2fd36b,#139a46);padding:16px 26px;border-radius:999px;white-space:nowrap;animation:pulseG 1.8s infinite;text-shadow:0 1px 2px #0005;cursor:pointer}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 #2fd36b99}70%{box-shadow:0 0 0 22px #2fd36b00}100%{box-shadow:0 0 0 0 #2fd36b00}}
+.below{text-align:center;margin-top:16px;display:none}
+.below.on{display:block}
+.below small{display:block;margin-top:10px;color:var(--soft);font-size:13px}
+.ghost{font:400 14px Montserrat,sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:10px}
+.nota{margin-top:24px;font-size:12.5px;color:#8f8068;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Un mensaje de fe para ti</h1>
+    <p>Mira el video hasta el final</p>
+  </div>
+
+  <div class="player">
+    <video id="v" playsinline preload="auto" poster="capa.jpg"></video>
+    <video id="bg" src="fundo.mp4" playsinline muted loop preload="none" style="display:none"></video>
+
+    <div id="nomeTag"></div>
+    <div id="depo">Testimonios de compradores. Los resultados varían de persona a persona.</div>
+
+    <div class="ov" id="ovE1"><div class="card"><b>Etapa 1 · Primeros días</b><div class="t">Protección y paz</div><small>Limpiar el peso emocional y silenciar el miedo</small><div class="etapas"><span class="on"></span><span></span><span></span></div></div></div>
+    <div class="ov" id="ovE2"><div class="card"><b>Etapa 2</b><div class="t">Apertura de caminos</div><small>Trabajo, dinero y salud en oración</small><div class="etapas"><span class="on"></span><span class="on"></span><span></span></div></div></div>
+    <div class="ov" id="ovE3"><div class="card"><b>Etapa 3 · Últimos días</b><div class="t">Provisión y paz</div><small>Agradecer y fortalecer la fe</small><div class="etapas"><span class="on"></span><span class="on"></span><span class="on"></span></div></div></div>
+    <div class="ov" id="ovAltar"><div class="card"><b>Tu nombre en nuestro altar</b>
+      <div class="altar">
+        <svg class="vela" viewBox="0 0 34 96"><ellipse class="chama" cx="17" cy="16" rx="6" ry="13" fill="#ffcc55"/><ellipse class="chama" cx="17" cy="19" rx="3" ry="7" fill="#fff4c8"/><rect x="16" y="28" width="2" height="6" fill="#333"/><rect x="7" y="34" width="20" height="58" rx="3" fill="#f2e6cf"/><rect x="3" y="90" width="28" height="6" rx="2" fill="#d9b25f"/></svg>
+        <div class="papel"><small>Intención de oración</small><strong class="nomeAltar">Tu nombre</strong></div>
+        <svg class="vela" viewBox="0 0 34 96"><ellipse class="chama" cx="17" cy="16" rx="6" ry="13" fill="#ffcc55" style="animation-delay:-.6s"/><ellipse class="chama" cx="17" cy="19" rx="3" ry="7" fill="#fff4c8" style="animation-delay:-.6s"/><rect x="16" y="28" width="2" height="6" fill="#333"/><rect x="7" y="34" width="20" height="58" rx="3" fill="#f2e6cf"/><rect x="3" y="90" width="28" height="6" rx="2" fill="#d9b25f"/></svg>
+      </div></div></div>
+    <div class="ov" id="ovPreco"><div class="card"><b>Menos que un café</b>
+      <div class="preco">
+        <div><svg viewBox="0 0 48 48" width="40" height="40"><path d="M17 8c-2 3 2 4 0 7M24 6c-2 3 2 5 0 8M31 8c-2 3 2 4 0 7" stroke="#b9a888" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 20h28v10a12 12 0 0 1-12 12h-4A12 12 0 0 1 8 30z" fill="#8a5f3a"/><path d="M36 23h3a5 5 0 0 1 0 10h-4" stroke="#8a5f3a" stroke-width="3" fill="none"/></svg><p>Comida rápida o cafés de la semana</p></div>
+        <div style="color:var(--soft);font-weight:600;font-size:13px">vs</div>
+        <div><div class="val">US$15</div><p>30 días de oración + tu nombre en el altar</p></div>
+      </div></div></div>
+    <div class="ov" id="ovGar"><div class="selo30">
+      <svg viewBox="0 0 200 200" aria-label="Garantía de 30 días"><defs><path id="arc" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/></defs><circle cx="100" cy="100" r="96" fill="#1fbf5a"/><circle cx="100" cy="100" r="86" fill="#0e3b20"/><text font-family="Montserrat" font-weight="700" font-size="13" fill="#9ff0bd" letter-spacing="2"><textPath href="#arc">GARANTÍA TOTAL · SIN PREGUNTAS ·</textPath></text><text x="100" y="110" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="60" fill="#fff">30</text><text x="100" y="136" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="15" fill="#9ff0bd">DÍAS</text></svg>
+      <div>Si no sientes paz en tu corazón, te devolvemos tus 15 dólares.</div></div></div>
+
+    <!-- interações que aparecem no fim de cada fala -->
+    <div class="acao" id="aAmen"><button class="btn g" data-go="s2">🙏 Amén</button></div>
+    <div class="acao" id="aSi"><button class="btn g" data-go="s5">Sí, me pasa</button><button class="btn" data-go="s5">Continuar</button></div>
+    <div id="ctaIn"><a class="cta" data-cta>Quiero empezar mi Jornada · US$15</a></div>
+
+    <form class="layer on" id="capa" novalidate>
+      <div class="selo">Mensaje personal</div>
+      <h2>Una oración para ti, antes de empezar tu día</h2>
+      <div class="campo">
+        <label for="nome"><svg viewBox="0 0 24 24"><path d="M12 20l-8-8h5V4h6v8h5z"/></svg>Escribe tu nombre aquí</label>
+        <input id="nome" maxlength="24" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="go">
+      </div>
+      <button class="bplay" type="submit"><span><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>Recibir mi oración</button>
+      <small>Activa el sonido 🔊</small>
+    </form>
+
+    <div class="layer" id="preg">
+      <h2 id="pregT"></h2>
+      <div class="opc" style="display:grid;gap:10px;width:100%;max-width:300px">
+        <button class="btn" data-r="a"><i>1</i>Deudas y dinero</button>
+        <button class="btn" data-r="b"><i>2</i>Mi familia</button>
+        <button class="btn" data-r="c"><i>3</i>Cansancio del alma</button>
+      </div>
+    </div>
+
+    <div class="layer" id="pre2">
+      <h2 id="pre2T"></h2>
+      <div style="display:grid;gap:10px;width:100%;max-width:300px">
+        <button class="btn g" data-p="si">Quiero caminar con mi ángel</button>
+        <button class="btn" data-p="no">Seguir cargando todo sola</button>
+      </div>
+    </div>
+
+    <div class="layer" id="resp">
+      <h2 id="respT"></h2>
+      <p id="respP"></p>
+      <div class="barra"><b id="respB"></b></div>
+    </div>
+
+    <div class="layer" id="fim" style="background:#000b">
+      <h2>Tu ángel te espera, <span class="nomeFim"></span></h2>
+      <a class="cta" data-cta>Quiero empezar mi Jornada · US$15</a>
+      <button class="ghost" id="rever">Ver el mensaje de nuevo</button>
+    </div>
+  </div>
+
+  <div class="below" id="below">
+    <a class="cta" data-cta>Quiero empezar mi Jornada · US$15</a>
+    <small>Pago único · Acceso por correo · Garantía de 30 días</small>
+  </div>
+
+  <p class="nota">Contenido de carácter espiritual y devocional. No sustituye orientación médica, legal ni financiera, y no garantiza resultados.</p>
+</div>
+
+<script>
+{
+const CHECKOUT=''; // link do checkout (vazio = botão sem link)
+const $=id=>document.getElementById(id), v=$('v'), bg=$('bg');
+// momentos (segundos) dentro de cada vídeo
+const OV={s5:[['ovE1',95.5,106],['ovE2',106,115],['ovE3',115,122],['ovAltar',122,131]],
+          s7:[['ovPreco',26,38],['ovGar',38,47.5]]};
+const DEPO=[155,172], CTA_T=47.5, AMEN_T=20.5;
+let nome='',seg='',ac=null,mus=null,avisou=false,ramo='a';
+
+if(CHECKOUT){const q=new URLSearchParams(location.search),u=new URL(CHECKOUT);q.forEach((x,k)=>{if(/^(utm_|src|sck|fbclid)/.test(k))u.searchParams.set(k,x)});document.querySelectorAll('[data-cta]').forEach(a=>{a.href=u.toString();a.target='_blank';a.rel='noopener'});}
+
+function mostra(id){document.querySelectorAll('.layer').forEach(l=>l.classList.toggle('on',l.id===id))}
+function acao(id){document.querySelectorAll('.acao').forEach(a=>a.classList.toggle('on',a.id===id))}
+function limpa(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));$('depo').classList.remove('on')}
+
+function musica(on){
+  try{
+    if(on){ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended')ac.resume();
+      const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
+      const n=[[220,277.2,329.6],[196,246.9,293.7],[174.6,220,261.6],[196,246.9,329.6]];
+      const o=[0,1,2].map(()=>{const x=ac.createOscillator();x.type='sine';const og=ac.createGain();og.gain.value=.22;x.connect(og).connect(g);x.start();return x});
+      let i=0;const p=()=>{n[i%4].forEach((f,k)=>o[k].frequency.setTargetAtTime(f,ac.currentTime,.8));i++};p();
+      mus={g,o,t:setInterval(p,4000)};g.gain.setTargetAtTime(.1,ac.currentTime,1);
+    }else if(mus){const m=mus;mus=null;m.g.gain.setTargetAtTime(0,ac.currentTime,.3);clearInterval(m.t);setTimeout(()=>m.o.forEach(x=>x.stop()),1200)}
+  }catch(e){}
+}
+
+function toca(s){
+  seg=s; acao(''); limpa(); mostra(''); musica(false);
+  bg.pause(); bg.style.display='none'; v.style.display='block';
+  v.src=s+'.mp4'; v.play().catch(()=>{});
+}
+function pausaInterativa(layer){
+  v.style.display='none'; bg.style.display='block'; bg.play().catch(()=>{});
+  mostra(layer); musica(true);
+}
+
+$('capa').addEventListener('submit',e=>{
+  e.preventDefault();
+  const c=$('nome'); nome=c.value.trim().replace(/[<>]/g,'').replace(/^./,x=>x.toUpperCase());
+  if(!nome&&!avisou){avisou=true;c.classList.remove('erro');void c.offsetWidth;c.classList.add('erro');c.focus();return}
+  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(err){}
+  document.querySelectorAll('.nomeAltar').forEach(x=>x.textContent=nome||'Tu nombre');
+  document.querySelectorAll('.nomeFim').forEach(x=>x.textContent=nome||'');
+  toca('s1');
+  if(nome){const t=$('nomeTag');t.textContent=nome+', esta oración es para ti';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4500)}
+});
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>toca(b.dataset.go)));
+
+document.querySelectorAll('#preg [data-r]').forEach(b=>b.addEventListener('click',()=>{ramo=b.dataset.r;toca('s3'+ramo)}));
+
+document.querySelectorAll('#pre2 [data-p]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.p==='si'){toca('s7');return}
+  $('respT').textContent=(nome?nome+', ':'')+'no tienes que cargarlo todo sola.';
+  $('respP').textContent='Escucha lo que tu ángel tiene preparado para ti. Solo un minuto más.';
+  mostra('resp'); const r=$('respB'); r.style.transition='none'; r.style.width='0';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition='width 3.5s linear';r.style.width='100%'}));
+  setTimeout(()=>toca('s7'),3500);
+}));
+
+v.addEventListener('timeupdate',()=>{
+  const t=v.currentTime;
+  if(seg==='s1') $('aAmen').classList.toggle('on',t>=AMEN_T);
+  (OV[seg]||[]).forEach(([id,a,b])=>$(id).classList.toggle('on',t>=a&&t<b));
+  if(seg==='s5') $('depo').classList.toggle('on',t>=DEPO[0]&&t<DEPO[1]);
+  if(seg==='s7'){const on=t>=CTA_T;$('ctaIn').style.display=on?'block':'none';$('below').classList.toggle('on',on)}
+});
+
+v.addEventListener('ended',()=>{
+  if(seg==='s1'){ $('aAmen').classList.add('on'); }
+  else if(seg==='s2'){ $('pregT').textContent=(nome?nome+', ¿qué':'¿Qué')+' es lo que más te pesa hoy?'; pausaInterativa('preg'); }
+  else if(seg.startsWith('s3')){ toca('s4'); }
+  else if(seg==='s4'){ acao('aSi'); }
+  else if(seg==='s5'){ toca('s6'); }
+  else if(seg==='s6'){ $('pre2T').textContent=(nome?nome+', ¿qué':'¿Qué')+' eliges hoy?'; pausaInterativa('pre2'); }
+  else if(seg==='s7'){ limpa(); $('ctaIn').style.display='none'; mostra('fim'); }
+});
+
+$('rever').addEventListener('click',()=>{$('below').classList.remove('on');toca('s1')});
+}
+</script>
+</body>
+</html>
