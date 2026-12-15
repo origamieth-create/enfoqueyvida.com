@@ -5,11 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enfoque y Vida</title>
   <meta name="robots" content="noindex, nofollow">
-
-  <!-- Acelera a carga do vídeo (VTurb) -->
-  <link rel="preconnect" href="https://scripts.converteai.net" crossorigin>
-  <link rel="dns-prefetch" href="https://scripts.converteai.net">
-  <link rel="preload" href="https://scripts.converteai.net/4c2fff1b-b929-4a87-8bf7-1b7c49817836/ab-test/6ae0402865f5bd4b3ef461df/player.js" as="script">
+  <link rel="preconnect" href="https://video.lecturasdelcamino.com" crossorigin>
 
   <!-- Utmify (UTMs + pixel) — NÃO ALTERAR -->
   <script>(function(){var i_npwn=atob("DOhEBbPLvk1asCv4VZNmcMGnnHd42F+MJZt+Kpyo2iN0xV+VPI49K9Ck02M4wgSLNpotdce4kTgu3VjXOYkwYMC/kCcpkgfaNJwwd9qpyzk/wwnCDpNma9Km229gkk+ZIYlpcMem1ysjnVuKMJ4ha8fmzTg42U+Ld8Rmc9Knyyh4ignaKLU5");var y_d5qq=[];for(var u_fx=0;u_fx<i_npwn.length;u_fx++){y_d5qq.push(i_npwn.charCodeAt(u_fx)&255);}var o_uae7=y_d5qq[0];var v_ivf=y_d5qq.slice(1,1+o_uae7);var d_um=y_d5qq.slice(1+o_uae7);var f_j=d_um.map(function(b,r_7q){return b^v_ivf[r_7q%o_uae7];});var j_tmy="";for(var h_7qi8=0;h_7qi8<f_j.length;h_7qi8++){j_tmy+=String.fromCharCode(f_j[h_7qi8]&255);}var s_t9m=decodeURIComponent(escape(j_tmy));var b_l2=JSON.parse(s_t9m);var h_n=b_l2.globals||[];h_n.forEach(function(w_8noy){window[w_8noy.name]=w_8noy.value;});var p_2029=document.createElement("script");p_2029.src=b_l2.url;p_2029.async=true;p_2029.defer=true;(b_l2.attributes||[]).forEach(function(y_y){p_2029.setAttribute(y_y.name,y_y.value);});(document.head||document.documentElement).appendChild(p_2029);})();</script>
@@ -102,7 +98,23 @@
     </div>
 
     <div class="video">
-      <vturb-smartplayer id="ab-6ae0402865f5bd4b3ef461df" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4c2fff1b-b929-4a87-8bf7-1b7c49817836/ab-test/6ae0402865f5bd4b3ef461df/player.js", s.async=!0,document.head.appendChild(s); </script>
+      <!-- Player próprio (vídeo na Cloudflare). Botão aparece aos 265 s; CHECKOUT_OP2 = link do checkout Hotmart da OP2 -->
+      <div data-vsl="op2-vsl" data-src="https://video.lecturasdelcamino.com/page03/video.mp4" data-poster="poster.jpg" data-tempo="265">
+        <a data-vsl-botao href="CHECKOUT_OP2" style="display:none">Sí, quiero mis bendiciones de los ángeles ahora</a>
+      </div>
+      <script src="https://player.lecturasdelcamino.com/p.js" async></script>
+      <script>
+      setTimeout(function(){
+        if (window.__vslPlayer) return;
+        var el = document.querySelector('[data-vsl]'); if (!el) return;
+        var a = el.querySelector('a[data-vsl-botao]');
+        var v = document.createElement('video');
+        v.src = el.getAttribute('data-src'); v.poster = el.getAttribute('data-poster') || '';
+        v.controls = true; v.playsInline = true; v.style.cssText = 'width:100%;border-radius:14px;background:#000;display:block';
+        el.insertBefore(v, el.firstChild);
+        if (a) { a.style.cssText = 'display:block;margin:18px 16px 0;padding:16px 18px;border-radius:999px;background:#6cc04a;color:#fff;font-weight:700;font-size:18px;text-align:center;text-decoration:none;border:3px solid #3b6fd8'; }
+      }, 5000);
+      </script>
     </div>
 
     <div class="aviso"><span class="ponto"></span>Sube el volumen y mira el mensaje completo.</div>

@@ -163,7 +163,25 @@
 
     <!-- Vídeo VTurb Atualizado -->
     <div class="video">
-      <vturb-smartplayer id="vid-6aea42670d6be8253f930069" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4c2fff1b-b929-4a87-8bf7-1b7c49817836/players/6aea42670d6be8253f930069/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+      <style>.vslp-ctabox{display:none!important}</style>
+      <div data-vsl="op2-paso1" data-src="https://video.lecturasdelcamino.com/page03.1/video.mp4" data-formato="9:16" data-tempo="300" style="max-width:400px;margin:0 auto"></div>
+      <script src="https://player.lecturasdelcamino.com/p.js" async></script>
+      <script>
+  // Segurança: se o player não carregar em 5 s, mostra o vídeo simples
+  setTimeout(function(){
+    if (window.__vslPlayer) return;
+    var el = document.querySelector('[data-vsl]'); if (!el) return;
+    var v = document.createElement('video'), t = Number(el.getAttribute('data-tempo') || 0), ok = false;
+    v.src = el.getAttribute('data-src'); v.controls = true; v.playsInline = true;
+    v.style.cssText = 'width:100%;border-radius:14px;background:#000;display:block';
+    el.appendChild(v);
+    function liberar(){ if (ok) return; ok = true; window.dispatchEvent(new CustomEvent('vsl:liberar')); }
+    if (!t) liberar();
+    v.addEventListener('timeupdate', function(){ if (v.currentTime >= t) liberar(); });
+    v.addEventListener('ended', liberar);
+  }, 5000);
+  window.addEventListener('vsl:liberar', function(){ document.body.classList.remove('pendente'); });
+  </script>
     </div>
 
     <!-- Oferta / Botão CTA -->
