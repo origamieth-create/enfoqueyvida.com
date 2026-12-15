@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>/* OP2: leva as UTMs da página de vendas para os upsells (oferta.enfoqueyvida.com) via cookie .enfoqueyvida.com */
+(function(){try{var K=["utm_source","utm_campaign","utm_medium","utm_content","utm_term","utm_id","src","sck","xcod","fbclid"];
+var u=new URL(location.href),p=u.searchParams,dom=location.hostname.indexOf("enfoqueyvida.com")>-1?";domain=.enfoqueyvida.com":"";
+if(p.get("utm_source")||p.get("utm_campaign")){var s=new URLSearchParams();K.forEach(function(k){if(p.get(k))s.set(k,p.get(k));});
+document.cookie="op2_utm="+encodeURIComponent(s.toString())+";path=/;max-age=2592000;SameSite=Lax"+dom;}
+else{var m=document.cookie.match(/(?:^|; )op2_utm=([^;]*)/);if(m){var c=new URLSearchParams(decodeURIComponent(m[1]));
+c.forEach(function(v,k){if(!p.get(k))p.set(k,v);});history.replaceState(null,"",u.toString());}}}catch(e){}})();</script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enfoque y Vida</title>
