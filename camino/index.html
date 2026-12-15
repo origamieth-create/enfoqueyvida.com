@@ -105,7 +105,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
 
   <div class="player">
     <video id="v" playsinline preload="auto" poster="capa.jpg"></video>
-    <video id="bg" src="fundo.mp4" playsinline muted loop preload="none" style="display:none"></video>
+    <video id="bg" src="https://video.lecturasdelcamino.com/camino/fundo.mp4" onerror="this.onerror=null;this.src='fundo.mp4'" playsinline muted loop preload="none" style="display:none"></video>
 
     <div id="nomeTag"></div>
     <div id="depo">Testimonios de compradores. Los resultados varían de persona a persona.</div>
@@ -189,6 +189,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
 <script>
 {
 const CHECKOUT='https://pay.hotmart.com/V108971680A';
+const CDN='https://video.lecturasdelcamino.com/camino/'; // vídeos no Cloudflare R2
+let usaCDN=true;
 const $=id=>document.getElementById(id), v=$('v'), bg=$('bg');
 // momentos (segundos) dentro de cada vídeo
 const OV={s5:[['ovE1',95.5,106],['ovE2',106,115],['ovE3',115,122],['ovAltar',122,131]],
@@ -223,7 +225,7 @@ function toca(s){
   clearTimeout(tEsp); $('veu').classList.remove('on');
   seg=s; acao(''); limpa(); mostra(''); musica(false);
   bg.pause(); bg.style.display='none'; v.style.display='block';
-  v.src=s+'.mp4'; v.play().catch(()=>{});
+  v.src=(usaCDN?CDN:'')+s+'.mp4'; v.play().catch(()=>{});
 }
 function pausaInterativa(layer){
   v.style.display='none'; bg.style.display='block'; bg.play().catch(()=>{});
@@ -254,6 +256,8 @@ document.querySelectorAll('#pre2 [data-p]').forEach(b=>b.addEventListener('click
   setTimeout(()=>toca('s7'),3500);
 }));
 
+// se o R2 falhar, usa os arquivos do próprio site
+v.addEventListener('error',()=>{ if(usaCDN&&seg){ usaCDN=false; v.src=seg+'.mp4'; v.play().catch(()=>{}); } });
 v.addEventListener('timeupdate',()=>{
   const t=v.currentTime;
   if(seg==='s1'&&t>=AMEN_T) $('aAmen').classList.add('on');
