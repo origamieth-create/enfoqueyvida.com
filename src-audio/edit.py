@@ -1,5 +1,7 @@
 import json, os, re, subprocess, sys
-W, H = 720, 1280
+import os as _o
+W, H = (1080,1920) if _o.environ.get('HQ') else (720,1280)
+CRF, AB = ('20','160k') if _o.environ.get('HQ') else ('27','96k')
 os.makedirs('px', exist_ok=True); os.makedirs('av', exist_ok=True); os.makedirs('out', exist_ok=True); os.makedirs('fonts', exist_ok=True)
 
 PX = {
@@ -37,7 +39,7 @@ BR = {
  'A03c':[(0,4,'6658334',4)],
  'A04': [(4.5,11,'6658334',0),(11,17,'7710747',1),(22,29,'5981446',0),(35,42,'6670423',0),(42,48,'5875767',0)],
  'A05': [(9,15,'7218286',3),(28,35,'7710747',6),(46,53,'5366778',0),(62,69,'6665675',0)],
- 'A06': [(7,13,'7100960',0),(22,29,'6665677',5),(29,36,'7347888',0),(36,43,'6565090',6),(50,58,'5875584',0)],
+ 'A06': [(7,13,'7100960',0),(22,29,'6665677',5),(29,36,'7218311',2),(36,43,'6565090',6),(50,58,'5875584',0)],
  'A07': [(11,17,'12278362',0)],
  'A08': [(4,13,'7347888',3),(13,21,'6414097',0)],
  'A09': [(4,9,'17929836',4)],
@@ -125,9 +127,9 @@ def render(g):
                  f'eq=saturation=0.9:brightness=-0.02,setpts=PTS-STARTPTS+{st:.2f}/TB[b{j}];'
                  f'{last}[b{j}]overlay=enable=\'between(t,{st:.2f},{o+b:.2f})\':eof_action=pass[o{j}];')
             last=f'[o{j}]'; k+=1; j+=1
-    fc+=f'{last}ass={g}.ass:fontsdir=fonts[vout]'
+    fc+=(f'{last}null[vout]' if _o.environ.get('SEMLEG') else f'{last}ass={g}.ass:fontsdir=fonts[vout]')
     cmd=(f'ffmpeg -v error -y{inputs} -filter_complex "{fc}" -map "[vout]" -map "[aud]" '
-         f'-c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -ar 44100 -movflags +faststart out/{g}.mp4')
+         f'-c:v libx264 -preset veryfast -crf {CRF} -pix_fmt yuv420p -c:a aac -b:a {AB} -ar 44100 -movflags +faststart out/{g}.mp4')
     sh(cmd)
     print(g, round(dur(f'out/{g}.mp4'),2), [round(x,2) for x in durs], os.path.getsize(f'out/{g}.mp4')//1024,'KB')
 
