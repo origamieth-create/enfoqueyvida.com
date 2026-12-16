@@ -289,5 +289,42 @@ v.addEventListener('ended',()=>{
 $('rever').addEventListener('click',()=>{$('below').classList.remove('on');toca('s1')});
 }
 </script>
+<script>
+// VSL Métricas: envia ao painel as visitas desta VSL interativa (não altera o vídeo)
+(function(){
+  var ORIGEM='https://player.lecturasdelcamino.com', VIDEO='op2-camino';
+  var sessao=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  var v=document.getElementById('v'), below=document.getElementById('below');
+  var comecou=false, total=0, ultimo=null, viuBotao=false;
+  var q=new URLSearchParams(location.search);
+  function enviar(t){
+    try{
+      var corpo=JSON.stringify({s:sessao,v:VIDEO,t:t,p:comecou?Math.round(total):0,c:comecou?1:0,
+        u:{campaign:q.get('utm_campaign')||'',medium:q.get('utm_medium')||'',content:q.get('utm_content')||''},
+        g:location.host+location.pathname});
+      if(navigator.sendBeacon&&navigator.sendBeacon(ORIGEM+'/e',corpo))return;
+      fetch(ORIGEM+'/e',{method:'POST',body:corpo,keepalive:true,mode:'no-cors'});
+    }catch(e){}
+  }
+  enviar('view');
+  var capa=document.getElementById('capa');
+  if(capa)capa.addEventListener('submit',function(){ if(!comecou){comecou=true;enviar('som');} });
+  // tempo assistido somando todos os trechos do vídeo
+  if(v){
+    v.addEventListener('timeupdate',function(){
+      var t=v.currentTime;
+      if(ultimo!==null){var d=t-ultimo; if(d>0&&d<2)total+=d;}
+      ultimo=t;
+      if(!viuBotao&&below&&below.classList.contains('on')){viuBotao=true;enviar('botao');}
+    });
+    v.addEventListener('loadstart',function(){ultimo=null;});
+  }
+  document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
+    if(!viuBotao){viuBotao=true;enviar('botao');} enviar('cta');
+  });});
+  setInterval(function(){ if(!document.hidden)enviar('hb'); },10000);
+  window.addEventListener('pagehide',function(){enviar('hb');});
+})();
+</script>
 </body>
 </html>
