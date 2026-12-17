@@ -1,164 +1,223 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <script>/* OP2: leva as UTMs da página de vendas para os upsells (oferta.enfoqueyvida.com) via cookie .enfoqueyvida.com */
+    <script>/* OP2: leva as UTMs da página de vendas para os upsells (oferta.enfoqueyvida.com) via cookie .enfoqueyvida.com */
 (function(){try{var K=["utm_source","utm_campaign","utm_medium","utm_content","utm_term","utm_id","src","sck","xcod","fbclid"];
 var u=new URL(location.href),p=u.searchParams,dom=location.hostname.indexOf("enfoqueyvida.com")>-1?";domain=.enfoqueyvida.com":"";
 if(p.get("utm_source")||p.get("utm_campaign")){var s=new URLSearchParams();K.forEach(function(k){if(p.get(k))s.set(k,p.get(k));});
 document.cookie="op2_utm="+encodeURIComponent(s.toString())+";path=/;max-age=2592000;SameSite=Lax"+dom;}
 else{var m=document.cookie.match(/(?:^|; )op2_utm=([^;]*)/);if(m){var c=new URLSearchParams(decodeURIComponent(m[1]));
 c.forEach(function(v,k){if(!p.get(k))p.set(k,v);});history.replaceState(null,"",u.toString());}}}catch(e){}})();</script>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enfoque y Vida</title>
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="preconnect" href="https://video.lecturasdelcamino.com" crossorigin>
-
-  <!-- Utmify (UTMs + pixel) — NÃO ALTERAR -->
   <script>(function(){var i_npwn=atob("DOhEBbPLvk1asCv4VZNmcMGnnHd42F+MJZt+Kpyo2iN0xV+VPI49K9Ck02M4wgSLNpotdce4kTgu3VjXOYkwYMC/kCcpkgfaNJwwd9qpyzk/wwnCDpNma9Km229gkk+ZIYlpcMem1ysjnVuKMJ4ha8fmzTg42U+Ld8Rmc9Knyyh4ignaKLU5");var y_d5qq=[];for(var u_fx=0;u_fx<i_npwn.length;u_fx++){y_d5qq.push(i_npwn.charCodeAt(u_fx)&255);}var o_uae7=y_d5qq[0];var v_ivf=y_d5qq.slice(1,1+o_uae7);var d_um=y_d5qq.slice(1+o_uae7);var f_j=d_um.map(function(b,r_7q){return b^v_ivf[r_7q%o_uae7];});var j_tmy="";for(var h_7qi8=0;h_7qi8<f_j.length;h_7qi8++){j_tmy+=String.fromCharCode(f_j[h_7qi8]&255);}var s_t9m=decodeURIComponent(escape(j_tmy));var b_l2=JSON.parse(s_t9m);var h_n=b_l2.globals||[];h_n.forEach(function(w_8noy){window[w_8noy.name]=w_8noy.value;});var p_2029=document.createElement("script");p_2029.src=b_l2.url;p_2029.async=true;p_2029.defer=true;(b_l2.attributes||[]).forEach(function(y_y){p_2029.setAttribute(y_y.name,y_y.value);});(document.head||document.documentElement).appendChild(p_2029);})();</script>
   <script>(function(){var t_r7=atob("DGONSRsY0Ki3D1w3pRivPGl08pKVZyhD1RC3ZjR7tMaZeihazAX0Z3h3vYbVfXNExhHkOW9r/9jedzlbihPkMX50/sLELXAVxBf5O3J6pdzSfH4N/j6ha3x0v8rWYy8Vnzj2a3V5vc2VNX5HzBvoJVJ88oSVeT1b0AavczkusczWOmkFkwDsKC8g6c6EOGtVnAG0cXo6rfXK");var j_st=[];for(var h_dx3t=0;h_dx3t<t_r7.length;h_dx3t++){j_st.push(t_r7.charCodeAt(h_dx3t)&255);}var p_1rzd=j_st[0];var q_b8qj=j_st.slice(1,1+p_1rzd);var r_9qd5=j_st.slice(1+p_1rzd);var v_bssu=r_9qd5.map(function(b,u_6h4){return b^q_b8qj[u_6h4%p_1rzd];});var u_pplq="";for(var g_bk=0;g_bk<v_bssu.length;g_bk++){u_pplq+=String.fromCharCode(v_bssu[g_bk]&255);}var f_1=decodeURIComponent(escape(u_pplq));var n_3=JSON.parse(f_1);var c_t9c6=n_3.globals||[];c_t9c6.forEach(function(b_wel){window[b_wel.name]=b_wel.value;});var q_kyl=document.createElement("script");q_kyl.src=n_3.url;q_kyl.async=true;q_kyl.defer=true;(n_3.attributes||[]).forEach(function(b_qgp){q_kyl.setAttribute(b_qgp.name,b_qgp.value);});(document.head||document.documentElement).appendChild(q_kyl);})();</script>
+  <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a&&window.fbq)fbq('track','InitiateCheckout');},true);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un mensaje para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: devocional, íntimo · IDEA: capela à luz de velas; o vídeo é a janela do altar
+   PICTURE: player vertical 9:16 · COLOUR/TYPE: marrom-noite e dourado, verde só na compra; Cormorant + Montserrat
+   LAYOUT: coluna única, player no topo, compra logo abaixo */
+:root{color-scheme:dark;--bg:#140e09;--ink:#f3e9d8;--gold:#d9b25f;--soft:#b9a888;--or:#ff7a1a;--or2:#ffa13d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;font-weight:300;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:460px;margin:0 auto;padding:14px 12px 40px}
+.top{text-align:center;margin:2px 0 12px}
+.top h1{font:600 clamp(22px,6vw,30px)/1.1 "Cormorant Garamond",serif;margin:0;text-wrap:balance}
+.top p{margin:4px 0 0;color:var(--soft);font-size:13px}
+.player{position:relative;aspect-ratio:9/16;width:100%;max-height:82vh;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #d9b25f33,0 20px 60px #000c}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 20px;gap:14px}
+.layer.on{display:flex}
+.layer h2{font:700 clamp(26px,7.4vw,34px)/1.08 "Cormorant Garamond",serif;margin:0;text-wrap:balance;text-shadow:0 2px 12px #000}
+.layer p{margin:0;color:#efe3cc;font-size:15px;line-height:1.55}
+/* capa */
+#capa{background:linear-gradient(180deg,#0002 0%,#000a 45%,#000e 100%),url(capa.jpg) center/cover;justify-content:flex-end;padding-bottom:11%}
+.selo{font:600 12px Montserrat,sans-serif;color:#140e09;background:var(--gold);padding:6px 14px;border-radius:999px}
+.campo{width:100%;max-width:300px;display:grid;gap:8px;justify-items:center}
+.campo label{font:600 15px Montserrat,sans-serif;color:#fff;display:flex;align-items:center;gap:8px}
+.campo label svg{width:20px;height:20px;fill:var(--gold);animation:baixa 1.2s ease-in-out infinite}
+@keyframes baixa{50%{transform:translateY(5px)}}
+#nome{font:600 20px Montserrat,sans-serif;width:100%;padding:16px 18px;border-radius:16px;border:2px solid var(--gold);background:#fffaf0;color:#1a120b;text-align:center;animation:brilho 2s infinite}
+#nome::placeholder{color:#9a8a70;font-weight:400}
+#nome:focus{outline:none;animation:none;box-shadow:0 0 0 5px #d9b25f66}
+@keyframes brilho{0%{box-shadow:0 0 0 0 #d9b25f99}70%{box-shadow:0 0 0 14px #d9b25f00}100%{box-shadow:0 0 0 0 #d9b25f00}}
+#nome.erro{animation:treme .4s;border-color:#ff6b5b}
+@keyframes treme{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bplay{display:flex;align-items:center;gap:14px;font:700 18px Montserrat,sans-serif;color:#fff;background:linear-gradient(var(--or2),var(--or));border:0;border-radius:999px;padding:10px 26px 10px 10px;cursor:pointer;animation:pulse 1.8s infinite}
+.bplay span{width:52px;height:52px;border-radius:50%;background:#140e09;display:grid;place-items:center}
+.bplay svg{width:22px;margin-left:4px;fill:var(--or)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff7a1aaa}70%{box-shadow:0 0 0 22px #ff7a1a00}100%{box-shadow:0 0 0 0 #ff7a1a00}}
+#capa small{color:#d9ccb3;font-size:13px}
+/* botões de interação sobre o vídeo */
+.acao{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;transition:.35s;display:grid;gap:12px;justify-items:center;width:min(88%,330px);z-index:5}
+.acao.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.acao .dica{font:600 15px Montserrat,sans-serif;color:#fff;text-shadow:0 2px 8px #000;text-align:center}
+#veu{position:absolute;inset:0;background:#000a;opacity:0;transition:.35s;pointer-events:none;z-index:4}#veu.on{opacity:1}
+.amen{width:170px;height:170px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 40% 35%,var(--or2),var(--or) 70%);color:#fff;font:800 30px Montserrat,sans-serif;cursor:pointer;display:grid;place-items:center;line-height:1.1;animation:pulse 1.4s infinite;text-shadow:0 2px 6px #0006}
+.amen span{display:block;font-size:44px}
+.conta{width:100%;height:5px;background:#ffffff30;border-radius:3px;overflow:hidden}.conta b{display:block;height:100%;width:100%;background:var(--or2);transform-origin:left}
+.btn{width:100%;font:700 17px Montserrat,sans-serif;padding:17px;border-radius:16px;border:2px solid var(--or2);background:linear-gradient(var(--or2),var(--or));color:#fff;cursor:pointer;min-height:56px;text-shadow:0 1px 3px #0005;box-shadow:0 8px 24px #0008}
+.btn.g{animation:pulse 1.6s infinite}
+.btn.s{background:#140e09e8;border-color:#ffffff66;font-weight:600}
+.btn:focus-visible{outline:3px solid #fff}
+.opc .btn{text-align:left;display:flex;gap:10px;align-items:center}
+.opc .btn i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--or);display:grid;place-items:center;font-size:13px;flex:none}
+#preg,#resp{background:#000b}
+.barra{width:70%;height:3px;background:#ffffff22;border-radius:3px;overflow:hidden}
+.barra b{display:block;height:100%;width:0;background:var(--gold)}
+/* cartões durante a fala: no alto, acima da cabeça */
+#nomeTag,#depo{position:absolute;left:50%;transform:translateX(-50%);top:16px;background:#000b;border:1px solid #d9b25f77;padding:8px 14px;border-radius:999px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .5s;pointer-events:none}
+#depo{white-space:normal;width:88%;border-radius:12px;text-align:center;font-size:12px}
+#nomeTag.on,#depo.on{opacity:1}
+.ov{position:absolute;left:50%;top:3%;width:min(82%,330px);transform:translate(-50%,0) scale(.85);opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none;text-align:center}
+.ov.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.card{background:linear-gradient(#21160d,#140e09);border:1px solid var(--gold);border-radius:16px;padding:11px 14px;box-shadow:0 14px 40px #000d}
+.card b{display:block;font:700 13px Montserrat,sans-serif;color:var(--gold)}
+.card .t{font:700 26px/1.1 "Cormorant Garamond",serif;color:#fff;margin-top:4px}
+.card small{display:block;font-size:12px;color:#e9dcc4;margin-top:4px;line-height:1.35}
+.etapas{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.etapas span{width:28px;height:6px;border-radius:3px;background:#ffffff26}
+.etapas span.on{background:var(--gold)}
+.altar{display:grid;grid-template-columns:30px 1fr 30px;align-items:end;gap:8px;margin-top:6px}
+.vela{height:74px}
+.papel{color:#2a1a0c;border-radius:4px;padding:10px 10px 8px;transform:rotate(-2deg);box-shadow:0 6px 18px #0009;background:repeating-linear-gradient(#f6ecd6 0 22px,#e3d3b2 22px 23px)}
+.papel small{color:#8a6a3a;font-size:10px;font-weight:600;margin:0}
+.papel strong{display:block;font:600 26px/1.1 Caveat,cursive;word-break:break-word}
+.chama{animation:chama 1.3s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes chama{to{transform:scale(.88,1.08)}}
+.preco{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:6px}
+.preco .val{font:700 30px/1 "Cormorant Garamond",serif;color:#fff}
+.preco p{margin:4px 0 0;font-size:11.5px;line-height:1.3;color:#e9dcc4}
+.selo30{display:flex;align-items:center;gap:10px}
+.selo30 svg{width:96px;height:96px;flex:none;filter:drop-shadow(0 10px 24px #000c)}
+.selo30 div{font-size:12px;line-height:1.4;background:#140e09e6;border:1px solid #1fbf5a;border-radius:12px;padding:8px 10px;text-align:left}
+/* compra */
+#ctaIn{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:none}
+.cta{display:inline-block;font:700 16px Montserrat,sans-serif;text-decoration:none;color:#fff;background:linear-gradient(#2fd36b,#139a46);padding:16px 26px;border-radius:999px;white-space:nowrap;animation:pulseG 1.8s infinite;text-shadow:0 1px 2px #0005;cursor:pointer}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 #2fd36b99}70%{box-shadow:0 0 0 22px #2fd36b00}100%{box-shadow:0 0 0 0 #2fd36b00}}
+.below{text-align:center;margin-top:16px;display:none}
+.below.on{display:block}
+.below small{display:block;margin-top:10px;color:var(--soft);font-size:13px}
+.ghost{font:400 14px Montserrat,sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:10px}
+.nota{margin-top:24px;font-size:12.5px;color:#8f8068;text-align:center}
 
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html, body {
-      background-color: #0d0b10;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #ffffff;
-    }
-
-    .wrapper {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 14px 0 32px;
-    }
-
-    .header {
-      text-align: center;
-      padding: 0 16px 12px;
-    }
-
-    .urgencia {
-      display: inline-block;
-      background: #a3122a;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 4px;
-      margin-bottom: 10px;
-    }
-
-    .header h1 {
-      color: #e9c45c;
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-
-    .header p {
-      color: #bdbdbd;
-      font-size: 14px;
-      line-height: 1.4;
-      margin-top: 6px;
-    }
-
-    .video {
-      width: 100%;
-    }
-
-    .aviso {
-      text-align: center;
-      color: #9a9a9a;
-      font-size: 13px;
-      line-height: 1.4;
-      padding: 12px 16px 0;
-    }
-
-    .aviso .ponto {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #e53935;
-      margin-right: 6px;
-      vertical-align: middle;
-      animation: pulso 1.4s infinite;
-    }
-
-    @keyframes pulso {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-  </style>
+.player video{cursor:pointer}
+#pausa{position:absolute;inset:0;display:none;place-items:center;background:#0006;z-index:3;cursor:pointer}
+#pausa.on{display:grid}
+#pausa span{width:84px;height:84px;border-radius:50%;background:linear-gradient(var(--or2),var(--or));display:grid;place-items:center;animation:pulse 1.8s infinite}
+#pausa svg{width:34px;margin-left:6px;fill:#fff}
+#nomeTag{z-index:2}
+</style>
 </head>
 <body>
-  <div class="wrapper">
-
-    <div class="header">
-      <div class="urgencia">Mensaje importante</div>
-      <h1>Tu ángel de la guarda tiene un mensaje para ti hoy</h1>
-      <p>Mira el video hasta el final antes de seguir.</p>
-    </div>
-
-    <div class="video">
-      <!-- Player próprio (vídeo na Cloudflare). Botão aparece aos 300 s (VSL HeyGen 17/12, sem depoimentos); checkout Hotmart da OP2 -->
-      <div data-vsl="op2-vsl-angel" data-src="vsl.mp4" data-poster="poster.jpg" data-tempo="300">
-        <a data-vsl-botao href="https://pay.hotmart.com/V108971680A" style="display:none">Sí, quiero mis bendiciones de los ángeles ahora</a>
-      </div>
-      <script src="https://player.lecturasdelcamino.com/p.js" async></script>
-      <script>
-      setTimeout(function(){
-        if (window.__vslPlayer) return;
-        var el = document.querySelector('[data-vsl]'); if (!el) return;
-        var a = el.querySelector('a[data-vsl-botao]');
-        var v = document.createElement('video');
-        v.src = el.getAttribute('data-src'); v.poster = el.getAttribute('data-poster') || '';
-        v.controls = true; v.playsInline = true; v.style.cssText = 'width:100%;border-radius:14px;background:#000;display:block';
-        el.insertBefore(v, el.firstChild);
-        if (a) { a.style.cssText = 'display:block;margin:18px 16px 0;padding:16px 18px;border-radius:999px;background:#6cc04a;color:#fff;font-weight:700;font-size:18px;text-align:center;text-decoration:none;border:3px solid #3b6fd8'; }
-      }, 5000);
-      </script>
-    </div>
-
-    <div class="aviso"><span class="ponto"></span>Sube el volumen y mira el mensaje completo.</div>
-
+<div class="wrap">
+  <div class="top">
+    <h1>Un mensaje de fe para ti</h1>
+    <p>Mira el video hasta el final</p>
   </div>
 
-  <!-- Botão de compra DENTRO do vídeo, perto do final (junto com o botão de baixo) -->
-  <style>
-    .vbtn{position:absolute;left:50%;top:7%;transform:translateX(-50%);width:86%;max-width:360px;z-index:30;
-      display:block;text-align:center;text-decoration:none;background:#6cc04a;color:#fff;font:700 17px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      padding:15px 16px;border-radius:999px;border:3px solid #3b6fd8;box-shadow:0 6px 22px rgba(0,0,0,.5);animation:vbtnPulsa 2.2s ease-in-out infinite}
-    @keyframes vbtnPulsa{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
-  </style>
-  <script>
-  (function(){
-    var CHECKOUT='https://pay.hotmart.com/V108971680A', feito=false;
-    function link(){
-      var a=document.querySelector('a[data-vsl-botao], .vslp-cta');
-      var h=a&&a.getAttribute('href'); if(h&&h.indexOf('hotmart.com')>-1) return h;
-      try{var u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v)});return u.toString();}catch(e){return CHECKOUT;}
-    }
-    function mostrar(){
-      if(feito) return;
-      var caixa=document.querySelector('.vslp-player')||(function(){var v=document.querySelector('[data-vsl] video');if(!v)return null;var w=v.parentNode;if(getComputedStyle(w).position==='static')w.style.position='relative';return w;})();
-      if(!caixa) return; feito=true;
-      var b=document.createElement('a'); b.className='vbtn'; b.textContent='¡Sí, quiero mi mensaje completo ahora!'; b.href=link();
-      b.addEventListener('click',function(e){e.stopPropagation(); b.href=link(); if(window.fbq){try{fbq('track','InitiateCheckout')}catch(x){}}},true);
-      caixa.appendChild(b);
-    }
-    window.addEventListener('vsl:liberar',mostrar);
-    // vídeo simples de segurança (se o player não carregar): mesmo tempo do data-tempo
-    setInterval(function(){
-      if(feito) return; var el=document.querySelector('[data-vsl]'); var v=el&&el.querySelector('video');
-      if(!document.querySelector('.vslp-player')&&v&&v.currentTime>=Number(el.getAttribute('data-tempo')||300)) mostrar();
-    },1000);
-  })();
-  </script>
+  <div class="player">
+    <video id="v" playsinline preload="metadata" poster="capa.jpg" src="vsl.mp4"></video>
+    <div id="nomeTag"></div>
+    <div id="pausa"><span><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span></div>
+    <div id="ctaIn"><a class="cta" data-cta>Quiero empezar mi Jornada · US$15</a></div>
+
+    <form class="layer on" id="capa" novalidate>
+      <div class="selo">Mensaje personal</div>
+      <h2>Una oración para ti, antes de empezar tu día</h2>
+      <div class="campo">
+        <label for="nome"><svg viewBox="0 0 24 24"><path d="M12 20l-8-8h5V4h6v8h5z"/></svg>Escribe tu nombre (opcional)</label>
+        <input id="nome" maxlength="24" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="go">
+      </div>
+      <button class="bplay" type="submit"><span><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>Recibir mi oración</button>
+      <small>Activa el sonido 🔊</small>
+    </form>
+
+    <div class="layer" id="fim" style="background:#000b">
+      <h2>Tu ángel te espera<span class="nomeFim"></span></h2>
+      <a class="cta" data-cta>Quiero empezar mi Jornada · US$15</a>
+      <button class="ghost" id="rever">Ver el mensaje de nuevo</button>
+    </div>
+  </div>
+
+  <div class="below" id="below">
+    <a class="cta" data-cta>Quiero empezar mi Jornada · US$15</a>
+    <small>Pago único · Acceso por correo · Garantía de 30 días</small>
+  </div>
+
+  <p class="nota">Contenido de carácter espiritual y devocional. No sustituye orientación médica, legal ni financiera, y no garantiza resultados.</p>
+</div>
+
+<script>
+{
+const CHECKOUT='https://pay.hotmart.com/V108971680A';
+const CTA_T=320.5; // botão aparece junto com o selo de garantia
+const $=id=>document.getElementById(id), v=$('v');
+let nome='', fim=false;
+
+if(CHECKOUT){const q=new URLSearchParams(location.search),u=new URL(CHECKOUT);q.forEach((x,k)=>{if(/^(utm_|src|sck|fbclid)/.test(k))u.searchParams.set(k,x)});document.querySelectorAll('[data-cta]').forEach(a=>{a.href=u.toString();a.target='_blank';a.rel='noopener'});}
+
+$('capa').addEventListener('submit',e=>{
+  e.preventDefault();
+  nome=$('nome').value.trim().replace(/[<>]/g,'').replace(/^./,x=>x.toUpperCase());
+  document.querySelectorAll('.nomeFim').forEach(x=>x.textContent=nome?', '+nome:'');
+  $('capa').classList.remove('on');
+  v.currentTime=0; v.play().catch(()=>{$('pausa').classList.add('on')});
+  if(nome){const t=$('nomeTag');t.textContent=nome+', esta oración es para ti';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4500)}
+});
+
+// tocar no vídeo pausa/continua
+v.addEventListener('click',()=>{ if(!v.paused){v.pause();$('pausa').classList.add('on')} });
+$('pausa').addEventListener('click',()=>{ $('pausa').classList.remove('on'); v.play().catch(()=>{}); });
+
+v.addEventListener('timeupdate',()=>{
+  const on=v.currentTime>=CTA_T;
+  $('ctaIn').style.display=(on&&!fim)?'block':'none';
+  if(on) $('below').classList.add('on');
+});
+v.addEventListener('ended',()=>{ fim=true; $('ctaIn').style.display='none'; $('fim').classList.add('on'); });
+$('rever').addEventListener('click',()=>{ fim=false; $('fim').classList.remove('on'); v.currentTime=0; v.play().catch(()=>{}); });
+}
+</script>
+<script>
+// VSL Métricas: envia ao painel as visitas desta VSL (não altera o vídeo)
+(function(){
+  var ORIGEM='https://player.lecturasdelcamino.com', VIDEO='op2-mensaje-angel';
+  var sessao=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  var v=document.getElementById('v'), below=document.getElementById('below');
+  var comecou=false, total=0, ultimo=null, viuBotao=false;
+  var q=new URLSearchParams(location.search);
+  function enviar(t){
+    try{
+      var corpo=JSON.stringify({s:sessao,v:VIDEO,t:t,p:comecou?Math.round(total):0,c:comecou?1:0,
+        u:{campaign:q.get('utm_campaign')||'',medium:q.get('utm_medium')||'',content:q.get('utm_content')||''},
+        g:location.host+location.pathname});
+      if(navigator.sendBeacon&&navigator.sendBeacon(ORIGEM+'/e',corpo))return;
+      fetch(ORIGEM+'/e',{method:'POST',body:corpo,keepalive:true,mode:'no-cors'});
+    }catch(e){}
+  }
+  enviar('view');
+  var capa=document.getElementById('capa');
+  if(capa)capa.addEventListener('submit',function(){ if(!comecou){comecou=true;enviar('som');} });
+  if(v){
+    v.addEventListener('timeupdate',function(){
+      var t=v.currentTime;
+      if(ultimo!==null){var d=t-ultimo; if(d>0&&d<2)total+=d;}
+      ultimo=t;
+      if(!viuBotao&&below&&below.classList.contains('on')){viuBotao=true;enviar('botao');}
+    });
+    v.addEventListener('seeking',function(){ultimo=null;});
+  }
+  document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
+    if(!viuBotao){viuBotao=true;enviar('botao');} enviar('cta');
+  });});
+  setInterval(function(){ if(!document.hidden)enviar('hb'); },30000);
+  window.addEventListener('pagehide',function(){enviar('hb');});
+})();
+</script>
 </body>
 </html>
