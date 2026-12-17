@@ -110,7 +110,13 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
 #pausa.on{display:grid}
 #pausa span{width:84px;height:84px;border-radius:50%;background:linear-gradient(var(--or2),var(--or));display:grid;place-items:center;animation:pulse 1.8s infinite}
 #pausa svg{width:34px;margin-left:6px;fill:#fff}
-#nomeTag{z-index:2}
+#capa{justify-content:center;padding-bottom:26px}
+#capa .selo{margin-top:auto}
+.bplay.grande{flex-direction:column;gap:12px;padding:22px 26px 20px;border-radius:28px;font:800 21px/1.2 Montserrat,sans-serif;width:min(92%,320px);border:3px solid #fff;text-shadow:0 2px 6px #0006;animation:pulse 1.3s infinite,pula 1.3s ease-in-out infinite;margin-bottom:auto}
+.bplay.grande span{width:96px;height:96px;background:#fff}
+.bplay.grande svg{width:42px;margin-left:8px;fill:var(--or)}
+.bplay.grande em{font-style:normal}
+@keyframes pula{50%{transform:scale(1.05)}}
 </style>
 </head>
 <body>
@@ -122,23 +128,18 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
 
   <div class="player">
     <video id="v" playsinline preload="metadata" poster="capa.jpg" src="vsl.mp4"></video>
-    <div id="nomeTag"></div>
     <div id="pausa"><span><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span></div>
     <div id="ctaIn"><a class="cta" data-cta>Quiero empezar mi Jornada · US$15</a></div>
 
     <form class="layer on" id="capa" novalidate>
       <div class="selo">Mensaje personal</div>
       <h2>Una oración para ti, antes de empezar tu día</h2>
-      <div class="campo">
-        <label for="nome"><svg viewBox="0 0 24 24"><path d="M12 20l-8-8h5V4h6v8h5z"/></svg>Escribe tu nombre (opcional)</label>
-        <input id="nome" maxlength="24" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="go">
-      </div>
-      <button class="bplay" type="submit"><span><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>Recibir mi oración</button>
+      <button class="bplay grande" type="submit"><span><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span><em>Toca aquí para ver<br>tu mensaje</em></button>
       <small>Activa el sonido 🔊</small>
     </form>
 
     <div class="layer" id="fim" style="background:#000b">
-      <h2>Tu ángel te espera<span class="nomeFim"></span></h2>
+      <h2>Tu ángel te espera</h2>
       <a class="cta" data-cta>Quiero empezar mi Jornada · US$15</a>
       <button class="ghost" id="rever">Ver el mensaje de nuevo</button>
     </div>
@@ -157,17 +158,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
 const CHECKOUT='https://pay.hotmart.com/V108971680A';
 const CTA_T=320.5; // botão aparece junto com o selo de garantia
 const $=id=>document.getElementById(id), v=$('v');
-let nome='', fim=false;
+let fim=false;
 
 if(CHECKOUT){const q=new URLSearchParams(location.search),u=new URL(CHECKOUT);q.forEach((x,k)=>{if(/^(utm_|src|sck|fbclid)/.test(k))u.searchParams.set(k,x)});document.querySelectorAll('[data-cta]').forEach(a=>{a.href=u.toString();a.target='_blank';a.rel='noopener'});}
 
 $('capa').addEventListener('submit',e=>{
   e.preventDefault();
-  nome=$('nome').value.trim().replace(/[<>]/g,'').replace(/^./,x=>x.toUpperCase());
-  document.querySelectorAll('.nomeFim').forEach(x=>x.textContent=nome?', '+nome:'');
   $('capa').classList.remove('on');
   v.currentTime=0; v.play().catch(()=>{$('pausa').classList.add('on')});
-  if(nome){const t=$('nomeTag');t.textContent=nome+', esta oración es para ti';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4500)}
 });
 
 // tocar no vídeo pausa/continua
