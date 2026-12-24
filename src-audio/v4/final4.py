@@ -25,7 +25,10 @@ except Exception as e:
     print('sem whisper:', e); MODEL = None
 
 WORDS = {}  # key -> list of (word, start, end) relativos ao bloco
+if os.path.exists('words.json'):
+    WORDS = {k:[tuple(x) for x in v] for k,v in json.load(open('words.json')).items()}
 for k, d in zip(KEYS, DURS):
+    if k in WORDS: continue
     toks = B[k].replace('[suavemente] ', '').split()
     st = [None] * len(toks); en = [None] * len(toks)
     if MODEL:
@@ -53,6 +56,9 @@ for k, d in zip(KEYS, DURS):
         if en[i] is None: en[i] = (st[i + 1] if i + 1 < len(toks) else d - 0.2)
     WORDS[k] = list(zip(toks, st, en))
     print(k, 'alinhado', sum(1 for s in st if s is not None), '/', len(toks))
+
+json.dump(WORDS, open('words.json','w'))
+if os.environ.get('PREP'): print('prep ok'); sys.exit(0)
 
 def at(k, phrase):
     toks = [norm(w) for w, _, _ in WORDS[k]]; p = [norm(w) for w in phrase.split()]
