@@ -39,6 +39,27 @@ for k, d in zip(KEYS, DURS):
         for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
             for i in range(blk.size):
                 st[blk.a + i] = ww[blk.b + i].start; en[blk.a + i] = ww[blk.b + i].end
+    # mantém só âncoras em ordem crescente (maior subsequência crescente)
+    idx=[i for i in range(len(toks)) if st[i] is not None and 0<=st[i]<d]
+    best=[]; par={}; tails=[]
+    import bisect
+    for i in idx:
+        p=bisect.bisect_left([st[t] for t in tails], st[i])
+        if p==len(tails): tails.append(i)
+        else: tails[p]=i
+        par[i]=tails[p-1] if p>0 else None
+    keep=set(); j=tails[-1] if tails else None
+    while j is not None: keep.add(j); j=par[j]
+    for i in range(len(toks)):
+        if i not in keep: st[i]=None; en[i]=None
+    print(k,'ancoras',len(keep),'/',len(toks))
+    if len(keep) < 0.5*len(toks):
+        st=[None]*len(toks); en=[None]*len(toks)
+        # proporcional com pausas na pontuação
+        W=[len(t)+1+(6 if re.search(r'[.?!…]$',t) else 3 if re.search(r'[,:;]$',t) else 0) for t in toks]
+        T=sum(W); c=0.15; span=d-0.5
+        for i,w in enumerate(W):
+            st[i]=c; c+=span*w/T; en[i]=c
     # preenche faltantes por interpolação (peso = nº de letras)
     if st[0] is None: st[0] = 0.15
     if en[-1] is None: en[-1] = d - 0.25
