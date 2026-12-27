@@ -1,0 +1,118 @@
+const initialComments = [
+  { user: "@brian_matthews47", text: "llegué temprano… veamos 🙏", color: "#5c6bc0" },
+  { user: "@sophia_miller", text: "¿alguien más acaba de entrar?", color: "#ec407a" },
+  { user: "@david.carter_", text: "siento algo muy poderoso sobre esto…", color: "#26a69a" },
+  { user: "@charlie_sterling", text: "viendo desde el norte 🙏", color: "#8d6e63" },
+  { user: "@ellie.morris_", text: "paz para todos aquí ✨", color: "#7e57c2" },
+  { user: "@kevin_ross", text: "aún no sé de qué trata, pero me quedo hasta el final", color: "#42a5f5" },
+  { user: "@mary_louise62", text: "siguiendo desde Madrid, España padre", color: "#ff7043" },
+  { user: "@oswald1955", text: "viendo desde Ciudad de México 🙏", color: "#66bb6a" },
+  { user: "@julianne_boston", text: "soy madre, padre ore por mí, las deudas me ahogan", color: "#ef5350" },
+  { user: "@benedict_oliver", text: "San Benito mi protector 🙏", color: "#29b6f6" }
+];
+
+const liveFeedPool = [
+  { user: "@elena_ramos91", text: "Amén, Señor, confío en tu misericordia 🙏", color: "#5c6bc0" },
+  { user: "@carlos_mendoza", text: "viendo desde Bogotá, Colombia", color: "#26a69a" },
+  { user: "@lucia_fernandez", text: "por favor ore por la salud de mi madre", color: "#ec407a" },
+  { user: "@diego_alvarado", text: "no se salgan de la transmisión 🔥", color: "#ffa726" },
+  { user: "@valeria_cruz", text: "recibo esta bendición en el nombre de Jesús", color: "#7e57c2" }
+];
+
+const chatList = document.getElementById("chatList");
+const viewerTop = document.getElementById("viewerTop");
+const viewerChat = document.getElementById("viewerChat");
+const rewatchBar = document.getElementById("rewatchBar");
+const videoEl = document.getElementById("mainVideo");
+
+let topCount = 22363;
+let chatCount = 5015;
+
+function renderComment(item) {
+  const row = document.createElement("div");
+  row.className = "chat-item";
+  const initial = item.user.replace(/^@/, "").charAt(0).toUpperCase();
+  row.innerHTML = `
+    <div class="chat-avatar" style="background:${item.color};">${initial}</div>
+    <div class="chat-body"><strong>${item.user}</strong>${escapeHtml(item.text)}</div>
+  `;
+  chatList.appendChild(row);
+  chatList.scrollTop = chatList.scrollHeight;
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2400);
+}
+
+function toggleFollow(btn) {
+  const isFollowing = btn.classList.toggle("following");
+  btn.textContent = isFollowing ? "Siguiendo ✓" : "Seguir";
+  showToast(isFollowing ? "Ahora sigues al Padre Michael Carter" : "Dejaste de seguir");
+}
+
+function sharePage() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(window.location.href).catch(() => {});
+  }
+  showToast("¡Enlace copiado al portapapeles!");
+}
+
+function toggleAbout() {
+  const extra = document.getElementById("aboutExtra");
+  const btn = document.getElementById("readMoreBtn");
+  const open = extra.classList.toggle("open");
+  btn.textContent = open ? "Leer menos" : "Leer más";
+}
+
+function submitComment(e) {
+  e.preventDefault();
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+  renderComment({ user: "@tú", text, color: "#b89748" });
+  input.value = "";
+}
+
+function rewatchVideo() {
+  localStorage.removeItem("watched_live_es");
+  rewatchBar.classList.remove("visible");
+  if (videoEl) {
+    videoEl.currentTime = 0;
+    videoEl.play().catch(() => {});
+  }
+  showToast("Reiniciando transmisión...");
+}
+
+// Inicializa comentarios
+initialComments.forEach(renderComment);
+
+// Marca si ya vio el video
+if (localStorage.getItem("watched_live_es") === "1") {
+  rewatchBar.classList.add("visible");
+}
+
+if (videoEl) {
+  videoEl.addEventListener("play", () => {
+    localStorage.setItem("watched_live_es", "1");
+  });
+}
+
+// Simulación suave de comentarios y espectadores en vivo
+let poolIdx = 0;
+setInterval(() => {
+  const item = liveFeedPool[poolIdx % liveFeedPool.length];
+  poolIdx += 1;
+  renderComment(item);
+
+  topCount += Math.floor(Math.random() * 11) - 3;
+  chatCount += Math.floor(Math.random() * 5) - 1;
+  viewerTop.textContent = topCount.toLocaleString("es-ES");
+  viewerChat.textContent = chatCount.toLocaleString("es-ES");
+}, 5500);
