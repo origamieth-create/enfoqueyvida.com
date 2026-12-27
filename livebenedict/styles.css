@@ -75,27 +75,27 @@ body {
   gap: 10px;
   text-decoration: none;
   color: var(--text-main);
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 .brand img {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   display: block;
 }
 
 .brand-title {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 21px;
+  font-size: 20px;
   line-height: 1.05;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .brand-sub {
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
   color: var(--gold-dark);
   font-weight: 700;
   margin-top: 2px;
@@ -114,6 +114,7 @@ body {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .nav-live {
@@ -136,6 +137,7 @@ body {
   color: #2c3038;
   cursor: pointer;
   padding: 6px;
+  flex-shrink: 0;
 }
 
 /* Container */
@@ -173,7 +175,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .badge-live {
@@ -181,21 +183,24 @@ body {
   color: #fff;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   padding: 5px 10px;
   border-radius: 4px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .urgent-text {
   color: var(--gold-dark);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   border-left: 2px solid var(--gold);
   padding-left: 10px;
+  white-space: nowrap;
 }
 
 .rewatch-bar {
@@ -322,9 +327,9 @@ body {
 /* Headline */
 .headline {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 800;
-  line-height: 1.24;
+  line-height: 1.28;
   margin-bottom: 14px;
   color: #111317;
 }
@@ -350,23 +355,37 @@ body {
 }
 
 .presenter-left img {
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   border: 2px solid var(--gold);
   object-fit: cover;
   flex-shrink: 0;
 }
 
+.presenter-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #181a1f;
+  line-height: 1.25;
+}
+
+.presenter-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
 .verified {
-  background: #c8a247;
-  color: #fff;
+  background: #e5effd;
+  color: #1762c7;
   font-size: 10px;
   font-weight: 800;
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: 4px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   display: inline-block;
+  margin-top: 5px;
 }
 
 .presenter-actions {
@@ -418,8 +437,9 @@ body {
   border: 1px solid var(--border);
   border-left: 4px solid var(--gold);
   border-radius: 8px;
-  padding: 16px 18px;
-  font-size: 14px;
+  padding: 15px 17px;
+  font-size: 13.5px;
+  line-height: 1.5;
   margin-bottom: 16px;
 }
 
@@ -461,32 +481,35 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: 620px;
+  height: 600px;
 }
 
 .chat-header {
   background: #141518;
   color: #fff;
-  padding: 12px 16px;
+  padding: 12px 14px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-}
-
-.chat-header h2 {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
+.chat-header h2 {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
 .chat-header span {
-  font-size: 12px;
+  font-size: 11.5px;
   color: #d4d4d8;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .chat-list {
@@ -553,12 +576,31 @@ body {
   cursor: pointer;
 }
 
-/* Mobile overrides matching live screenshot */
+/* Mobile overrides */
 @media (max-width: 900px) {
-  .top-bar,
-  .nav-links,
-  .breadcrumb,
-  .status-bar {
+  .top-bar {
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+
+  .top-bar-left {
+    gap: 10px;
+  }
+
+  .main-header {
+    padding: 8px 12px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+  }
+
+  .brand-sub {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-links {
     display: none;
   }
 
@@ -567,45 +609,44 @@ body {
   }
 
   .page-container {
-    padding: 0 0 36px;
+    padding: 10px 12px 36px;
+  }
+
+  .breadcrumb {
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+
+  .status-left {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .urgent-text {
+    font-size: 10.5px;
+    padding-left: 8px;
   }
 
   .grid-main {
     grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .player-card {
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .cta-wrap {
-    padding: 0 14px;
-    margin: 14px 0;
+    gap: 14px;
   }
 
   .headline {
-    padding: 0 14px;
-    font-size: 20px;
+    font-size: 18.5px;
+    line-height: 1.26;
   }
 
   .presenter-box {
-    border-radius: 0;
-    border-left: 0;
-    border-right: 0;
+    padding: 12px;
   }
 
-  .presenter-box .verified {
-    margin-top: 6px;
-  }
-
-  .about-box {
-    margin: 0 14px 16px;
+  .presenter-actions {
+    width: 100%;
+    justify-content: flex-start;
   }
 
   .chat-panel {
-    margin: 0 14px;
     height: 460px;
   }
 }

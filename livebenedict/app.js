@@ -1,23 +1,34 @@
 const initialComments = [
-  { user: "@brian_matthews47", text: "llegué temprano… veamos 🙏", color: "#5c6bc0" },
+  { user: "@brian_matthews47", text: "llegué temprano… veamos", color: "#5c6bc0" },
   { user: "@sophia_miller", text: "¿alguien más acaba de entrar?", color: "#ec407a" },
   { user: "@david.carter_", text: "siento algo muy poderoso sobre esto…", color: "#26a69a" },
-  { user: "@charlie_sterling", text: "viendo desde el norte 🙏", color: "#8d6e63" },
-  { user: "@ellie.morris_", text: "paz para todos aquí ✨", color: "#7e57c2" },
+  { user: "@charlie_sterling", text: "viendo desde el norte", color: "#8d6e63" },
+  { user: "@ellie.morris_", text: "paz para todos aquí", color: "#7e57c2" },
   { user: "@kevin_ross", text: "aún no sé de qué trata, pero me quedo hasta el final", color: "#42a5f5" },
   { user: "@mary_louise62", text: "siguiendo desde Madrid, España padre", color: "#ff7043" },
-  { user: "@oswald1955", text: "viendo desde Ciudad de México 🙏", color: "#66bb6a" },
+  { user: "@oswald1955", text: "viendo desde Ciudad de México", color: "#66bb6a" },
   { user: "@julianne_boston", text: "soy madre, padre ore por mí, las deudas me ahogan", color: "#ef5350" },
-  { user: "@benedict_oliver", text: "San Benito mi protector 🙏", color: "#29b6f6" }
+  { user: "@benedict_oliver", text: "San Benito mi protector", color: "#29b6f6" }
 ];
 
 const liveFeedPool = [
-  { user: "@elena_ramos91", text: "Amén, Señor, confío en tu misericordia 🙏", color: "#5c6bc0" },
+  { user: "@elena_ramos91", text: "Amén, Señor, confío en tu misericordia", color: "#5c6bc0" },
   { user: "@carlos_mendoza", text: "viendo desde Bogotá, Colombia", color: "#26a69a" },
   { user: "@lucia_fernandez", text: "por favor ore por la salud de mi madre", color: "#ec407a" },
-  { user: "@diego_alvarado", text: "no se salgan de la transmisión 🔥", color: "#ffa726" },
+  { user: "@diego_alvarado", text: "no se salgan de la transmisión", color: "#ffa726" },
   { user: "@valeria_cruz", text: "recibo esta bendición en el nombre de Jesús", color: "#7e57c2" }
 ];
+
+// Atualiza automaticamente a data da live para o dia atual do visitante
+(function updateLiveDate() {
+  const el = document.getElementById("liveHeadline");
+  if (!el) return;
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, "0");
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const yyyy = now.getFullYear();
+  el.textContent = `ESTA ORACIÓN ESTUVO OCULTA... PERO HOY SERÁ REVELADA | EN VIVO A LAS 7:43 PM, ${dd}/${mm}/${yyyy}`;
+})();
 
 const chatList = document.getElementById("chatList");
 const viewerTop = document.getElementById("viewerTop");
@@ -26,7 +37,7 @@ const rewatchBar = document.getElementById("rewatchBar");
 const videoEl = document.getElementById("mainVideo");
 
 let topCount = 22363;
-let chatCount = 5015;
+let chatCount = 5531;
 
 function renderComment(item) {
   const row = document.createElement("div");
@@ -53,7 +64,7 @@ function showToast(msg) {
 
 function toggleFollow(btn) {
   const isFollowing = btn.classList.toggle("following");
-  btn.textContent = isFollowing ? "Siguiendo ✓" : "Seguir";
+  btn.textContent = isFollowing ? "Siguiendo" : "Seguir";
   showToast(isFollowing ? "Ahora sigues al Padre Michael Carter" : "Dejaste de seguir");
 }
 
@@ -90,10 +101,8 @@ function rewatchVideo() {
   showToast("Reiniciando transmisión...");
 }
 
-// Inicializa comentarios
 initialComments.forEach(renderComment);
 
-// Marca si ya vio el video
 if (localStorage.getItem("watched_live_es") === "1") {
   rewatchBar.classList.add("visible");
 }
@@ -104,7 +113,6 @@ if (videoEl) {
   });
 }
 
-// Simulación suave de comentarios y espectadores en vivo
 let poolIdx = 0;
 setInterval(() => {
   const item = liveFeedPool[poolIdx % liveFeedPool.length];
