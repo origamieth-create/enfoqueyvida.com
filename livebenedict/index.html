@@ -24,7 +24,7 @@
 
   <header class="main-header">
     <a href="#" class="brand">
-      <img src="assets/logo-cspb.svg" alt="Sello Parroquia San Benito" />
+      <img src="assets/logo-cspb.svg" alt="Sello Parroquia San Benito" onerror="this.src='assets/logo-cspb.svg'" />
       <div>
         <div class="brand-title">San Benito</div>
         <div class="brand-sub">PARROQUIA &amp; SANTUARIO · EN VIVO</div>
@@ -37,6 +37,7 @@
       <a href="#comunidad">COMUNIDAD</a>
       <a href="#video" class="nav-live"><span class="dot"></span> EN VIVO</a>
     </nav>
+    <button type="button" class="header-search-btn" aria-label="Buscar" onclick="showToast('Transmisión oficial en vivo')">🔍</button>
   </header>
 
   <main class="page-container">
@@ -63,14 +64,12 @@
             <div class="pill-viewers">👥 <span id="viewerTop">22.363</span></div>
           </div>
 
-          <!-- Reemplaza assets/video-poster.jpg por tu poster real o pega tu embed/VTurb aquí -->
           <video id="mainVideo" controls playsinline preload="metadata" poster="assets/video-poster.jpg">
             <!-- <source src="assets/video.mp4" type="video/mp4" /> -->
           </video>
         </div>
 
         <div class="cta-wrap">
-          <!-- Reemplaza href="#" con tu enlace de checkout / oferta -->
           <a href="#" class="btn-cta" id="ctaLink">Asegura tu Acceso Ahora</a>
         </div>
 
@@ -82,18 +81,15 @@
           <div class="presenter-left">
             <img src="assets/father-michael-carter.jpg" alt="Padre Michael Carter" />
             <div>
-              <div>
-                <strong>Presentado por el Padre Michael Carter</strong>
-                <span class="verified">VERIFICADO</span>
-              </div>
-              <div style="font-size:12px;color:var(--text-muted);">
-                Parroquia San Benito · Ministerio Oficial
-              </div>
+              <div style="font-size:15px;"><strong>Presentado por el Padre Michael Carter</strong></div>
+              <div style="font-size:12px;color:var(--text-muted);">Parroquia San Benito · Ministerio Oficial</div>
+              <span class="verified">✓ VERIFICADO</span>
             </div>
           </div>
           <div class="presenter-actions">
-            <button type="button" class="btn-follow" onclick="toggleFollow(this)">Seguir</button>
-            <button type="button" class="btn-share" onclick="sharePage()">Compartir</button>
+            <button type="button" class="btn-follow" onclick="toggleFollow(this)">🔔 Seguir</button>
+            <button type="button" class="btn-share" onclick="sharePage()">↪ Compartir</button>
+            <button type="button" class="btn-more" onclick="toggleAbout()">⋮</button>
           </div>
         </div>
 
@@ -112,8 +108,8 @@
 
       <aside class="chat-panel">
         <div class="chat-header">
-          <h2>Comentarios en Vivo</h2>
-          <span><span id="viewerChat">5.015</span> fieles viendo</span>
+          <h2><span class="dot"></span> Comentarios en Vivo</h2>
+          <span><span id="viewerChat">5.394</span> fieles viendo</span>
         </div>
         <div class="chat-list" id="chatList"></div>
         <form class="chat-form" onsubmit="submitComment(event)">
