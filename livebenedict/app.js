@@ -124,3 +124,52 @@ setInterval(() => {
   viewerTop.textContent = topCount.toLocaleString("es-ES");
   viewerChat.textContent = chatCount.toLocaleString("es-ES");
 }, 5500);
+
+
+// Pitch Wall: exibe o botão de checkout somente aos 30:20 (1820s) do vídeo
+(function setupPitchWall() {
+  const PITCH_TIME = 1820;
+  const CHECKOUT = "https://pay.hotmart.com/V108971680A";
+  const ctaWrap = document.getElementById("ctaWrap");
+  const ctaLink = document.getElementById("ctaLink");
+  const video = document.getElementById("mainVideo");
+
+  function buildCheckoutUrl() {
+    try {
+      const u = new URL(CHECKOUT);
+      const params = new URLSearchParams(window.location.search);
+      params.forEach((val, key) => {
+        if (!u.searchParams.has(key)) u.searchParams.set(key, val);
+      });
+      return u.toString();
+    } catch (e) {
+      return CHECKOUT;
+    }
+  }
+
+  if (ctaLink) {
+    ctaLink.href = buildCheckoutUrl();
+    ctaLink.addEventListener("click", () => {
+      ctaLink.href = buildCheckoutUrl();
+      if (window.fbq) {
+        try { fbq("track", "InitiateCheckout"); } catch (e) {}
+      }
+    });
+  }
+
+  function unlockCta() {
+    if (!ctaWrap) return;
+    ctaWrap.classList.remove("pitch-hidden");
+    ctaWrap.classList.add("pitch-visible");
+  }
+
+  window.addEventListener("vsl:liberar", unlockCta);
+
+  if (video) {
+    video.addEventListener("timeupdate", () => {
+      if (video.currentTime >= PITCH_TIME) {
+        unlockCta();
+      }
+    });
+  }
+})();

@@ -725,3 +725,12 @@ footer a {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Pitch wall CTA (30:20 = 1820s) */
+.cta-wrap.pitch-hidden {
+  display: none;
+}
+.cta-wrap.pitch-visible {
+  display: block;
+  animation: fadeSlideIn 0.35s ease;
+}
