@@ -129,7 +129,7 @@ setInterval(() => {
 // Pitch Wall: exibe o botão de checkout somente aos 30:20 (1820s) do vídeo
 (function setupPitchWall() {
   const PITCH_TIME = 1820;
-  const CHECKOUT = "https://pay.hotmart.com/V108971680A";
+  const CHECKOUT = "https://pay.hotmart.com/V108971680A?off=cneaubgl";
   const ctaWrap = document.getElementById("ctaWrap");
   const ctaLink = document.getElementById("ctaLink");
   const video = document.getElementById("mainVideo");
@@ -139,7 +139,7 @@ setInterval(() => {
       const u = new URL(CHECKOUT);
       const params = new URLSearchParams(window.location.search);
       params.forEach((val, key) => {
-        if (!u.searchParams.has(key)) u.searchParams.set(key, val);
+        if (val && !u.searchParams.has(key)) u.searchParams.set(key, val);
       });
       return u.toString();
     } catch (e) {
