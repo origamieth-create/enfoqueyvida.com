@@ -121,7 +121,7 @@ setInterval(() => {
 
   topCount += Math.floor(Math.random() * 11) - 3;
   chatCount += Math.floor(Math.random() * 5) - 1;
-  viewerTop.textContent = topCount.toLocaleString("es-ES");
+  if (viewerTop) viewerTop.textContent = topCount.toLocaleString("es-ES");
   viewerChat.textContent = chatCount.toLocaleString("es-ES");
 }, 5500);
 
@@ -172,4 +172,47 @@ setInterval(() => {
       }
     });
   }
+})();
+
+
+// Autoplay mudo imediato + overlay chamativo para ativar o áudio
+(function setupAutoplayUnmute() {
+  const video = document.getElementById("mainVideo");
+  const overlay = document.getElementById("unmuteOverlay");
+  if (!video || !overlay) return;
+
+  function tryAutoplayMuted() {
+    video.muted = true;
+    const p = video.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
+  }
+
+  function enableSound() {
+    video.muted = false;
+    video.volume = 1;
+    overlay.classList.add("hidden");
+    const p = video.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
+  }
+
+  tryAutoplayMuted();
+  window.addEventListener("load", tryAutoplayMuted, { once: true });
+
+  overlay.addEventListener("click", enableSound);
+  overlay.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      enableSound();
+    }
+  });
+
+  video.addEventListener("volumechange", () => {
+    if (!video.muted && video.volume > 0) {
+      overlay.classList.add("hidden");
+    }
+  });
 })();
