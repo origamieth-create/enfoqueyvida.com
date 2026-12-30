@@ -175,7 +175,8 @@ setInterval(() => {
 })();
 
 
-// Autoplay mudo imediato + overlay chamativo para ativar o áudio
+
+// Autoplay mudo imediato + overlay chamativo para ativar o áudio (Mobile + Desktop)
 (function setupAutoplayUnmute() {
   const video = document.getElementById("mainVideo");
   const overlay = document.getElementById("unmuteOverlay");
@@ -183,15 +184,21 @@ setInterval(() => {
 
   function tryAutoplayMuted() {
     video.muted = true;
+    video.playsInline = true;
     const p = video.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {});
     }
   }
 
-  function enableSound() {
+  function enableSound(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     video.muted = false;
     video.volume = 1;
+    video.controls = true;
     overlay.classList.add("hidden");
     const p = video.play();
     if (p && typeof p.catch === "function") {
@@ -200,13 +207,21 @@ setInterval(() => {
   }
 
   tryAutoplayMuted();
+  document.addEventListener("DOMContentLoaded", tryAutoplayMuted, { once: true });
   window.addEventListener("load", tryAutoplayMuted, { once: true });
+  window.addEventListener("pageshow", tryAutoplayMuted);
+
+  // Tenta destravar autoplay mudo no primeiro toque fora do overlay, sem esconder o overlay
+  document.addEventListener("touchstart", function firstTouch() {
+    if (video.paused) tryAutoplayMuted();
+    document.removeEventListener("touchstart", firstTouch);
+  }, { passive: true });
 
   overlay.addEventListener("click", enableSound);
+  overlay.addEventListener("touchend", enableSound, { passive: false });
   overlay.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      enableSound();
+      enableSound(e);
     }
   });
 

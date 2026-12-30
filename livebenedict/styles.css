@@ -799,3 +799,82 @@ footer a {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.03); }
 }
+
+
+/* Garante que o overlay de áudio fique visível e clicável no mobile e desktop */
+.player-card {
+  position: relative;
+  width: 100%;
+  background: #0e1014;
+}
+
+.unmute-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 12, 16, 0.34);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  cursor: pointer;
+  padding: 14px;
+}
+
+.unmute-overlay.hidden {
+  display: none;
+}
+
+.unmute-card {
+  background: rgba(217, 30, 24, 0.94);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 18px 22px;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  animation: unmutePulse 2s ease-in-out infinite;
+}
+
+.unmute-title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.unmute-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 10px;
+}
+
+.unmute-icon svg {
+  width: 44px;
+  height: 44px;
+  fill: #ffffff;
+}
+
+.unmute-sub {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .unmute-card {
+    max-width: 280px;
+    padding: 15px 18px;
+  }
+  .unmute-title,
+  .unmute-sub {
+    font-size: 14px;
+  }
+  .unmute-icon svg {
+    width: 38px;
+    height: 38px;
+  }
+}
